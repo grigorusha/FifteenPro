@@ -18,6 +18,7 @@ h1{margin:0 0 18px;text-align:center;font-size:clamp(36px,7vw,60px);line-height:
 .stat{flex:1;background:#f7f8fc;border:1.5px solid var(--line);border-radius:12px;padding:7px 12px}
 .stat span{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
 .stat b{font-size:20px;font-variant-numeric:tabular-nums}
+.solution-stat{flex:0 0 auto;padding-inline:clamp(5px,1.5vw,12px)}
 .iconbtn{width:54px;padding:0;font-size:24px;line-height:1}
 .btn.iconbtn{font-size:32px}
 .board-box{position:relative;isolation:isolate}
@@ -91,6 +92,47 @@ h1{margin:0 0 18px;text-align:center;font-size:clamp(36px,7vw,60px);line-height:
 .group-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
 .titlerow{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
 .titlerow .group-title{margin:0}
+.catalogue-actions{display:flex;align-items:center;gap:6px}
+#galleryBtn{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(#9357cc,#69339f);color:#fff;border-color:#7744a5}
+#galleryBtn:hover:not(:disabled){background:linear-gradient(#a56cdb,#7841af)}
+.gallery-dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--txt);box-shadow:0 18px 55px #17274866}
+.gallery-dialog::backdrop{background:#15213b99}
+.gallery-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:var(--card);border-bottom:1px solid var(--line)}
+.gallery-head h2{margin:0;font-size:23px}
+.gallery-content{padding:14px 18px 18px}
+.gallery-controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:end}
+.gallery-controls label{display:grid;gap:3px;font-size:13px;font-weight:650}
+.gallery-controls .gallery-search{flex:1 1 190px}
+.gallery-controls input[type=search],.gallery-controls select{width:100%;min-width:0;height:34px;padding:5px 8px;font:inherit;color:var(--txt);background:#fff;border:1px solid var(--line);border-radius:6px}
+.gallery-controls .gallery-check{display:flex;align-items:center;min-height:34px;gap:4px}
+.gallery-summary{font-size:13px;color:var(--muted);margin:10px 0}
+.gallery-authors{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.gallery-author-link{width:auto;color:#563183}
+.gallery-group{scroll-margin-top:68px;margin-top:12px;padding:10px;border:1px solid #bec8db;border-radius:12px;background:#e4e9f4}
+.gallery-group h3{margin:0 0 8px;color:#563183;font-size:14px}
+.gallery-grid,.gallery-versions{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:8px}
+.gallery-card,.gallery-stack{min-width:0;border:1px solid var(--line);border-radius:9px;background:#f8f9fd;color:var(--txt)}
+.gallery-card{width:100%;padding:8px;display:grid;gap:5px;align-content:start;text-align:center;font:inherit;cursor:pointer}
+.gallery-card:hover,.gallery-stack summary:hover{background:#f0e9fa;border-color:#8f65b5}
+.gallery-card[aria-current=true]{border-color:#7950a6;box-shadow:inset 0 0 0 1px #7950a6}
+.gallery-card-title{display:block;font-size:13px;font-weight:750;overflow-wrap:anywhere}
+.gallery-card-meta,.gallery-preview-label{font-size:11px;color:var(--muted)}
+.gallery-card-result{font-size:12px;font-weight:800;color:#214f9e}
+.gallery-card-result.shortest{color:#17643e}
+.gallery-previews{display:flex;align-items:flex-start;justify-content:center;gap:5px}
+.gallery-preview{flex:1 1 0;min-width:0;max-width:118px}
+.gallery-preview canvas{display:block;width:100%;height:auto;aspect-ratio:var(--gallery-ratio);border-radius:5px}
+.gallery-preview-label{display:block;margin-top:2px}
+.gallery-stack summary{height:100%;padding:8px;border-radius:8px;cursor:pointer;text-align:center}
+.gallery-stack:not([open]){margin:0 6px 6px 0;box-shadow:2px 2px 0 #e4d7f2,3px 3px 0 #9272b3,5px 5px 0 #d9c6eb,6px 6px 0 #a489bf}
+.gallery-stack summary .gallery-card-title{display:inline}
+.gallery-stack summary .gallery-card-meta{display:block}
+.gallery-stack summary .gallery-previews{margin:5px 0}
+.gallery-stack[open]{grid-column:1/-1}
+.gallery-stack[open] summary{height:auto;text-align:left}
+.gallery-stack[open] summary .gallery-previews{display:none}
+.gallery-versions{padding:0 8px 8px}
+.gallery-card:focus-visible,.gallery-stack summary:focus-visible{outline:2px solid #7652a6;outline-offset:2px}
 .smallbtn{border:1.5px solid var(--line);background:#fff;border-radius:8px;width:30px;height:28px;font-size:18px;line-height:1;cursor:pointer;color:var(--accent-d)}
 .smallbtn:hover{background:#e3ebff}
 .collapsebtn{width:22px;height:22px;border:1.5px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--accent-d);padding:0;display:flex;align-items:center;justify-content:center;flex:none}
@@ -748,6 +790,9 @@ h1{margin:0 0 18px;text-align:center;font-size:clamp(36px,7vw,60px);line-height:
  .print-dialog canvas{display:block;width:100%;height:auto;aspect-ratio:9/5;background:#202a37;border-radius:8px;touch-action:none}
  .print-dialog [hidden]{display:none!important}
  .print-toolbar{margin-bottom:8px}
+ .print-flat-controls{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+ .print-flat-controls label{display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-size:.85em}
+ .print-flat-controls input{margin:0}
  .print-3d-toolbar{margin-top:14px}
  .print-toolbar select,.print-settings input,.print-settings select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:6px;background:#fff;padding:4px}
  .print-settings{display:grid;gap:8px;align-self:start;align-content:start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px}
@@ -759,7 +804,7 @@ h1{margin:0 0 18px;text-align:center;font-size:clamp(36px,7vw,60px);line-height:
  .print-settings .print-checkbox input{width:auto;margin:0}
  .print-settings .print-text-field{grid-template-columns:minmax(0,1fr)}
  .print-settings .print-text-choice{grid-template-columns:minmax(0,1fr) minmax(95px,1fr)}
- #printStatus{min-height:1.5em}
+ #printSummary,#printStatus{min-height:1.5em}
  @media(max-width:650px){.print-grid{grid-template-columns:minmax(0,1fr)}}
  .editor-output-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
  #printBtn{background:linear-gradient(#ffe77a,#ebba39);color:#352706;border-color:#b58721}
@@ -775,6 +820,7 @@ h1{margin:0 0 18px;text-align:center;font-size:clamp(36px,7vw,60px);line-height:
         <div class="stat"><span data-i18n="moves">Ходы</span><b id="movesEl">0</b></div>
         <div class="stat"><span data-i18n="time">Время</span><b id="timeEl">00:00</b></div>
         <button class="hint-thumb" id="hintBtn" title="Подсказка" data-i18n-title="hint" aria-label="Подсказка" data-i18n-aria-label="hint"><canvas id="hintThumbCanvas" aria-hidden="true"></canvas></button>
+        <div class="stat solution-stat" id="solutionStat" hidden><span data-i18n="solutionStatLabel">Решение</span><b id="solutionMovesEl"></b></div>
       </div>
       <div id="boardPair" class="board-pair">
         <div class="start-board-column">
@@ -900,7 +946,7 @@ h1{margin:0 0 18px;text-align:center;font-size:clamp(36px,7vw,60px);line-height:
         </div>
       </div>
       <div id="puzBox">
-        <div class="titlerow"><div class="group-title"><span data-i18n="puzzles">Головоломки</span> <span id="puzzlesCount"></span></div><button class="smallbtn" id="addPuzBtn" title="Новая головоломка" data-i18n-title="newPuzzle" aria-label="Новая головоломка" data-i18n-aria-label="newPuzzle">＋</button></div>
+        <div class="titlerow"><div class="group-title"><span data-i18n="puzzles">Головоломки</span> <span id="puzzlesCount"></span></div><div class="catalogue-actions"><button class="btn sm" id="galleryBtn" type="button" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor"><rect x="1.5" y="1.5" width="5" height="5" rx="1"/><rect x="9.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg><span data-i18n="gallery">Галерея</span></button><button class="smallbtn" id="addPuzBtn" title="Новая головоломка" data-i18n-title="newPuzzle" aria-label="Новая головоломка" data-i18n-aria-label="newPuzzle">＋</button></div></div>
         <div class="puzgroups" id="puzGroups"></div>
       </div>
       <div id="editPanel" class="hidden">
@@ -1214,6 +1260,10 @@ h1{margin:0 0 18px;text-align:center;font-size:clamp(36px,7vw,60px);line-height:
                   <input type="range" id="bar2ShiftRange" min="-50" max="50" step="5" value="0">
                 </div>
                 <div class="sub" style="margin-top:8px">
+                  <label for="bar2InsetRange"><span data-i18n="bar2Inset">Отступ от края</span><b id="bar2InsetVal">10%</b></label>
+                  <input type="range" id="bar2InsetRange" min="-50" max="40" step="5" value="10">
+                </div>
+                <div class="sub" style="margin-top:8px">
                   <label for="thickRange"><span data-i18n="thickness">Толщина</span><b id="thickVal"></b></label>
                   <input type="range" id="thickRange" min="20" max="150" step="5">
                 </div>
@@ -1289,7 +1339,7 @@ h1{margin:0 0 18px;text-align:center;font-size:clamp(36px,7vw,60px);line-height:
   <section class="about-block" id="aboutBlock" aria-labelledby="aboutTitle">
     <div class="about-head">
       <h2 id="aboutTitle" data-i18n="aboutTitle">О Программе</h2>
-      <div class="ver" data-i18n="versionLine">Про Пятнашки · версия 3.71</div>
+      <div class="ver" data-i18n="versionLine">Про Пятнашки · версия 3.95</div>
       <div class="language-control lang-top">
         <span data-i18n="chooseLanguage">выберите язык</span>
         <div class="seg" id="languageSeg" aria-label="Язык / Language">
@@ -1403,10 +1453,39 @@ h1{margin:0 0 18px;text-align:center;font-size:clamp(36px,7vw,60px);line-height:
   </div>
 </dialog>
 
+<dialog class="gallery-dialog" id="galleryDialog" aria-labelledby="galleryTitle">
+  <header class="gallery-head">
+    <h2 id="galleryTitle" data-i18n="gallery">Галерея</h2>
+    <form method="dialog"><button class="btn sm" data-i18n="close">Закрыть</button></form>
+  </header>
+  <div class="gallery-content">
+    <div class="gallery-controls">
+      <label class="gallery-search"><span data-i18n="gallerySearch">Поиск</span><input id="galleryQuery" type="search" autocomplete="off" placeholder="Название или автор" autofocus></label>
+      <label><span data-i18n="galleryGroupSort">Авторы</span><select id="galleryGroupOrder">
+        <option value="default" data-i18n="galleryDefault">По умолчанию</option>
+        <option value="name" data-i18n="galleryByName">По названию</option>
+        <option value="size" data-i18n="galleryBySize">По числу уровней</option>
+      </select></label>
+      <label><span data-i18n="galleryBoardSort">Уровни</span><select id="galleryBoardOrder">
+        <option value="default" data-i18n="galleryDefault">По умолчанию</option>
+        <option value="name" data-i18n="galleryByName">По названию</option>
+        <option value="moves" data-i18n="galleryByMoves">По числу ходов</option>
+      </select></label>
+      <label class="gallery-check"><input id="galleryByArea" type="checkbox"><span data-i18n="galleryByArea">По размерам</span></label>
+      <label class="gallery-check"><input id="galleryOnlyUnsolved" type="checkbox"><span data-i18n="galleryUnsolved">Без решения</span></label>
+    </div>
+    <p class="gallery-summary" id="gallerySummary" role="status"></p>
+    <nav class="gallery-authors" id="galleryAuthors" data-i18n-aria-label="galleryContents"></nav>
+    <div id="galleryLevels"></div>
+  </div>
+</dialog>
+
 <dialog class="print-dialog" id="printDialog" aria-labelledby="printTitle">
   <header class="print-header">
     <h2 id="printTitle" data-i18n="printTitle">3D-печать головоломки</h2>
     <form method="dialog" class="print-actions">
+      <button class="btn" type="button" id="printDownloadInstruction" data-i18n="printDownloadInstruction" hidden>Скачать инструкцию</button>
+      <button class="btn" type="button" id="printPaper" data-i18n="printPaper" hidden>Печатать инструкцию</button>
       <button class="btn primary" type="button" id="downloadPrintStl" data-i18n="printSingle">Один STL</button>
       <button class="btn" type="button" id="downloadPrintKit" data-i18n="printDownload">STL в ZIP</button>
       <button class="btn" type="button" id="downloadPrintStep" data-i18n="printStepFile">STEP</button>
@@ -1416,13 +1495,19 @@ h1{margin:0 0 18px;text-align:center;font-size:clamp(36px,7vw,60px);line-height:
   <div class="print-grid">
     <section class="print-previews">
       <div class="print-toolbar">
-        <strong data-i18n="printPlanView">Плоский вид</strong>
+        <div class="print-flat-controls">
+          <strong data-i18n="printPlanView">Плоский вид</strong>
+          <label><input id="printHideBlocks" type="checkbox"><span data-i18n="printHideBlocks">Скрыть блоки</span></label>
+          <label><input id="printShowPins" type="checkbox"><span data-i18n="printShowPins">Показать контуры штырьков</span></label>
+        </div>
         <select id="printLayout" aria-label="Расположение деталей">
           <option value="assembled" data-i18n="printAssembled">В сборе</option>
           <option value="bed" data-i18n="printOnBed">Детали на столе</option>
+          <option value="instruction" data-i18n="printInstruction">Инструкция</option>
         </select>
       </div>
       <canvas id="printFlat" width="720" height="400"></canvas>
+      <p id="printSummary" role="status"></p>
       <div class="print-toolbar print-3d-toolbar">
         <strong data-i18n="print3DView">3D-вид</strong>
         <button class="btn sm" type="button" id="showPrint3D" data-i18n="printBuild3D">Построить 3D</button>
@@ -1606,7 +1691,7 @@ var BUILTIN_TEXTS = [
 ];
 
 var UI_LANG = detectLanguage();
-var rus_eng = {"ru":{"printPuzzle":"Печать","anaUseMarkers":"Маркеры учитываем","anaUseColors":"Цвета учитываем","anaCompareBoards":"Сравнивать доски","anaNoSymmetricPositions":"В этой выборке нет симметричных позиций.","anaPathView":"Путь решения","anaTreeView":"Ближние / дальние","anaFilterView":"Фильтр","anaSymmetry":"Симметрия","anaSymAny":"Любая","anaSymVertical":"Вертикальное отражение","anaSymHorizontal":"Горизонтальное отражение","anaSymDiagonal":"Диагональное отражение","anaSymRotation":"Поворот","anaNear":"Ближние состояния","anaFar":"Дальние состояния","anaTreeStep":"{index} / {count} · ходов от корня: {depth}","anaPair":"Симметричная пара","anaDistance":"Между позициями: {moves}","anaDistanceChecking":"Считаю расстояние между позициями…","anaDistanceLimit":"Для поиска расстояния достигнут порог памяти.","anaDistanceUnreachable":"Из левой позиции правая недостижима.","anaDistanceError":"Не удалось вычислить расстояние между позициями.","anaFilterFound":"Пара {index} / {count}","anaFilterEmpty":"В выборке из ближних и дальних состояний нет пар с этой симметрией.","anaSavePair":"Создать головоломку","anaPairSame":"Старт и цель уже совпадают.","anaPairChecking":"Проверяю путь от старта к цели…","anaPairProgress":"Проверяю путь от старта к цели · состояний {count}","anaPairLimit":"Путь до цели не подтверждён до достижения порога памяти.","anaPairUnreachable":"Из этой стартовой позиции цель недостижима.","anaPairName":"{name} — симметрия {index}","anaPositionName":"{name} — вариант {index}","anaPairSaved":"В каталог добавлена «{name}» · решение: {depth} ходов.","anaPairSaveError":"Не удалось сохранить головоломку.","adjustmentStep":"Шаг настройки","anaMemory":"Бюджет памяти — {budget} ГиБ · расчётный порог — {count} состояний","anaMemoryReached":"Достигнут расчётный порог памяти ({budget} ГиБ) · состояний {count} · показан путь из {depth} ходов","anaOpen":"Анализатор","anaTitle":"Анализ головоломки","anaSearch":"🔍 Поиск","anaSwap":"⇄ Поменять","anaAuto":"↻ Авто","anaEmpty":"Нажмите «Поиск», чтобы найти дальнюю позицию.","anaSwapped":"Доски поменялись местами. Нажмите «Поиск» или «Авто».","anaProgress":"Поиск {round} · найдено состояний {count} · глубина {depth}","anaDone":"Обход завершён · ходов {depth} · состояний {count} · {time} с","anaAutoDone":"Авто завершено · поисков {round} · лучшее расстояние {depth} ходов · {time} с","anaStopped":"Поиск остановлен · показан найденный путь из {depth} ходов","anaStoppedEarly":"Поиск остановлен.","anaError":"Не удалось завершить поиск.","moves":"Ходы","time":"Время","congrats":"Поздравляем!","again":"🎲 Ещё раз","close":"Закрыть","puzzles":"Головоломки","tileBlockEditor":"РЕДАКТОР ПЛИТОК И БЛОКОВ","frameBlockEditor":"РЕДАКТОР РАМКИ И БЛОКОВ","hintGoalCaption":"Достигните заданного расположения","scramble":"🎲 Перемешать","scrambleRandom":"Перемешивание случайное","scrambleBfs":"Перемешивание BFS","scrambleBfsGoal":"BFS-перемешивание… Поиск собранной раскладки","scrambleBfsProgress":"BFS-перемешивание… Ходов от собранной раскладки: {depth}","scrambleBfsDone":"BFS-перемешивание завершено. Ходов от собранной раскладки: {depth}","scrambleBfsStopped":"BFS-перемешивание остановлено. Показана последняя найденная раскладка.","scrambleBfsStoppedEarly":"BFS-перемешивание остановлено.","scrambleBfsFromCurrent":"BFS-перемешивание завершено. Ходов от исходной позиции: {depth}","scrambleBfsMemory":"Достигнут предел памяти BFS. Ходов от собранной раскладки: {depth}","scrambleBfsCurrentMemory":"Достигнут предел памяти BFS. Ходов от исходной позиции: {depth}","scrambleBfsError":"Не удалось завершить BFS-перемешивание.","editor":"✎ Редактор","undo":"↶ Назад","redo":"↷ Вперёд","reset":"↺ Сброс","name":"Название","size":"Размер поля","clear":"Очистить","launch":"▶ Запустить","cancel":"Отмена","editNone":"Выберите плитку кликом. Чтобы поменять плитки местами (или переставить пустую клетку), перетащите плитку на другую клетку.","editHole":"Это пустая клетка. Можно создать плитку или перетащить сюда существующую.","marker":"Маркер","tier":"Башня","tile":"Плитка","upper":"Блок","palette":"Палитра","upperShape":"Форма блока","circle":"● Круг","shapeCircle":"Круг","square":"■ Квадрат","star":"✦ Звезда","bars":"✚ Выступы по центру","bars2":"⌗ Выступы со сдвигом","hook":"Γ Крюк","bodySize":"Размер (ширина плитки = 100%)","circleDiameter":"Диаметр (ширина плитки = 100%)","sideShift":"Сдвиг сторон","shift":"Сдвиг (% стороны)","length":"Длина от центра","centerShift":"Сдвиг от центра","barRounding":"Скругление","thickness":"Толщина","offsetWidth":"⌗ Выступы со сдвигом","tabsHint":"Каждый выступ занимает свою половину стороны. Два выступа одной стороны примыкают друг к другу; выступы в разных половинах соседних плиток могут касаться без столкновения.","hookHint":"При касании выступов движение передаётся следующей плитке и далее по цепочке. Если любой необходимый участник упирается в препятствие, весь ход блокируется.","copy":"Скопировать в буфер","paste":"Вставить из буфера","delete":"Удалить","load":"Загрузить","hint":"Подсказка","newPuzzle":"Новая головоломка","clearBoard":"Сбросить все плитки к обычной доске","clearCuts":"Убрать срезы","clearTabs":"Убрать выступы","clearHooks":"Убрать крюки","shiftTop":"Сдвиг сверху","shiftRight":"Сдвиг справа","shiftBottom":"Сдвиг снизу","shiftLeft":"Сдвиг слева","top":"Сверху","right":"Справа","bottom":"Снизу","left":"Слева","topLeft":"Сверху, левый","topRight":"Сверху, правый","rightUpper":"Справа, верхний","rightLower":"Справа, нижний","bottomLeft":"Снизу, левый","bottomRight":"Снизу, правый","leftUpper":"Слева, верхний","leftLower":"Слева, нижний","appName":"Про Пятнашки","versionLine":"Про Пятнашки · версия 3.71","shapeArrow":"Стрелка","arrowHead":"Размер стрелки","arrowSharpness":"Острота","shapeOffset":"Сдвиг от центра","offsetDistance":"Расстояние сдвига","scrambleSteps":"Количество ходов скрамбла","startBoardTitle":"Стартовая доска","targetBoardTitle":"Целевая доска","hasTargetBoard":"Есть целевая доска","hasFixedFrame":"Есть рамка","fixedFrameTile":"Неподвижная плитка рамки","fixedFrameShape":"Башня на рамке","fixedTowerColor":"Цвет башни","fixedFrameDirection":"Направление / стороны","fixedFrameSize":"Размер / длина","frameShapeNone":"Нет башни","clearTowersWord1":"Удалить","clearTowersWord2":"башни","targetCopyTitle":"Копировать стартовую доску","targetClearTitle":"Очистить целевую доску","targetSwapTitle":"Поменять местами доски","clearAllMarkers":"Удалить маркеры","numberAllMarkers":"Расставить маркеры","clearAllTowers":"Удалить башни","markerColorLabel":"Цвет","markerColorBlack":"Черный","markerColorWhite":"Белый","targetSwapNeedsFull":"Чтобы поменять доски местами, заполните целевую доску всеми плитками.","targetHelp":"Перетащите плитки со стартовой доски. Для перестановки перетащите плитку на целевой; правый щелчок удаляет плитку.","targetEmpty":"На целевой доске нужно разместить хотя бы одну плитку.","clearMarker":"Очистить маркер","addModifier":"Добавить модификатор","removeModifier":"Удалить модификатор","aboutTitle":"О Программе","chooseLanguage":"выберите язык","pulseLabel":"Пульсация","pulseOn":"Вкл","pulseOff":"Выкл","copyTileParams":"Скопировать параметры плитки","pasteTileParams":"Вставить параметры","copyTileDone":"Параметры плитки скопированы без маркера.","pasteTileDone":"Параметры вставлены. Маркер плитки сохранён.","nothingToPaste":"Буфер пуст — сначала скопируйте параметры плитки.","collapseSection":"Свернуть блок","expandSection":"Развернуть блок","frameLabel":"Рамка плитки","frameNone":"Нет","frameCircle":"● Круг","frameSquare":"■ Квадрат","developers":"Разработчики:","puzzleAuthors":"Авторские головоломки:","puzzleNumber":"Головоломка {number}","defaultPuzzle":"Головоломка","importName":"Импорт","winSummary":"«{name}» собрана","plainStatus":"Тяните плитку к пустой клетке или кликните по ней.","playNamed":"«{name}». Тяните плитку к пустой клетке или кликните по ней.","editorConflict":"Конфликт: башня плиток (красная обводка) пересекается в собранной позиции. Измените форму или переставьте плитки — иначе запустить головоломку нельзя.","editorReady":"Редактор: настройте плитки. Конфликтов нет — можно нажать «Запустить».","editorLoaded":"Головоломка «{name}» загружена в редактор. Нажмите «Запустить», чтобы сохранить.","copyDone":"Головоломка «{name}» скопирована в буфер обмена.","copyFallback":"Скопируйте текст головоломки вручную (Ctrl+C)","pastePrompt":"Вставьте текст головоломки (Ctrl+V)","pasteError":"Не удалось вставить: {error}.","deleteAsk":"Удалить головоломку «{name}» из хранилища?","deleteTitle":"Удалить головоломку?","newBoard":"Новая головоломка","assembled":"Собрано! Ходов: {moves}, время: {time}.","noMoves":"Нет ни одного возможного хода — нажмите «Назад» или «Сброс».","notNeighbor":"Эта плитка не соседствует с пустой клеткой и её ряд/столбец нельзя сдвинуть.","shiftBlocked":"Групповой ход заблокирован: один из участников не может продолжить движение.","undoDone":"Ход отменён.","redoDone":"Ход возвращён.","scrambleNone":"На этой доске нет ни одного допустимого хода — измените форму плиток в редакторе.","scrambleDone":"Перемешивание выполнено за {moves} шагов.","resetDone":"Сброс: доска собрана.","solve":"✓ Решить","stop":"✕ Стоп","solveRunning":"Поиск решения…","solveProgress":"Поиск решения… {phase}Позиций: {count}, время: {time}","solveProgressBfs":"Поиск решения… {phase}Глубина поиска: {depth} ходов · время: {time}","solveProgressStaged":"Поиск решения… {phase}Позиций: {count} · Глубина поиска: {depth} ходов · время: {time}","solveDone":"Ходов в решении: {moves} · Время поиска: {time} с","solveFailed":"Не удалось найти решение. Доска оставлена в текущем состоянии.","solveAborted":"Поиск отменён. Время поиска: {time} с. Доска оставлена в текущем состоянии.","computingRest":"Досчитываю решение…","retryAttempt":"Попытка {n} из {total}. Откат…","retryHeuristic":"Переключение на эвристику…","alreadySolvedTitle":"Головоломка уже собрана","alreadySolvedText":"Перемешать её?","scrambleShort":"🎲 Перемешать","pause":"Пауза","play":"Продолжить","toStart":"В начало","toEnd":"В конец","stepBack":"Шаг назад","stepFwd":"Шаг вперёд","phaseTopRow":"верхний ряд","phaseLeftCol":"левый столбик","phaseBlock":"финальный блок","phaseIda":"IDA*","phaseInit":"подготовка","phaseStagedRemainder4":"оставшаяся область 4×4","solveStageNumber":"Этап {index}/{total}","solveStageOrder":"Порядок сборки {index}/{total}","solveStageCandidate":"Вариант {index}/{total}","phaseStagedTopPair":"первые две плитки верхнего ряда","phaseStagedLeftPair":"первые две плитки левого столбца","phaseStagedFinishBfs":"сборка оставшегося блока (BFS)","phaseStagedFinishAstar":"резервный поиск (A*)","phaseStagedPrepareGoal":"подготовка цели","solveStageRegion":"Целевых ячеек в области: {count}","deleteTile":"Удалить плитку","createTile":"＋ Создать плитку","turnHook":"Отразить крюк","hookInward":"Перекладины внутрь","hookOutward":"Перекладины наружу","tileDeleted":"Плитка удалена. На её месте — пустая клетка.","tileCreated":"Плитка создана.","noHole":"Оставьте хотя бы одну пустую клетку, чтобы можно было двигать плитки.","solverOneHole":"Автоматический решатель пока работает только с одной пустой клеткой.","hookStemLength":"Длина ножки","hookWidth":"Ширина выступа","author":"Автор","chooseAuthor":"Выбрать автора","width":"Ширина поля","height":"Высота поля","unknownAuthor":"Без автора","unsupportedSolverSize":"Автоматический решатель поддерживает только доски 3×3 и 4×4. Играть и редактировать это поле можно.","shapeSquare":"Квадрат","shapeStar":"Звезда","shapeScrew":"Шуруп","screw":"Шуруп","screwDiameter":"Диаметр (ширина плитки = 100%)","shapeBars":"Выступы по центру","shapeBars2":"Выступы со сдвигом","shapeHook":"Крюк","frameCirclePlain":"Круг","frameSquarePlain":"Квадрат","boardTools":"Редактор доски","knifeButton":"✂ Нож","bandageButton":"⛓ Бандаж","unbindButton":"Разъединить","boardModeHelp":"Клик по плитке — редактирование плитки. Нож удаляет клетку (повторный клик восстанавливает). Бандаж соединяет соседние плитки.","knifeHelp":"Нож: нажмите клетку, чтобы удалить её вместе с плиткой. Повторный клик возвращает пустую клетку.","bandageHelp":"Бандаж: выберите первую плитку, затем соседние по общей стороне. Фиолетовый контур показывает склеенные плитки.","knifeLast":"Нельзя удалить все клетки или последнюю пустую клетку.","bandageAdjacent":"Склеивать можно только плитки, имеющие общую сторону с выбранной группой.","bandageWrong":"Нельзя соединять плитку с пустой или удалённой клеткой.","bandageBroken":"Склеенные плитки должны соприкасаться сторонами. Исправьте расположение в редакторе.","unsupportedSolverStructure":"Автоматический решатель для досок с вырезанными клетками или бандажами пока не поддерживается.","starRotate":"Поворот звезды","starStraight":"Звезда","starTurned":"Сюрикен","unbindHelp":"Разъединить: нажмите кнопку, затем щёлкните по забандаженной плитке — она отвяжется от своей группы.","unbindDone":"Плитка отвязана от группы.","editorBondBlocked":"Невозможно перенести связку: край доски, вырез или другая связка.","phase3x3Bfs":"двунаправленный BFS","phaseSpecialBfs":"BFS с бандажами","phaseSpecialCut":"поэтапный поиск","phaseSpecialAstar":"общий поиск A*","phaseSpecialCheck":"проверка маршрута","phaseSpecialPattern":"поиск по кольцам","phaseSpecialMeeting":"встречный поиск","printTitle":"3D-печать головоломки","printDownload":"STL в ZIP","printPlanView":"Плоский вид","print3DView":"3D-вид","printAssembled":"В сборе","printOnBed":"Детали на столе","printSettings":"Размеры и допуски, мм","printReset":"Сбросить настройки","printHelp":"Левая кнопка — поворот, правая — сдвиг по горизонтали и вертикали, колесо — масштаб. Двойной щелчок — сброс вида.","printInvalid":"Проверьте диапазоны размеров.","printBuilding":"Построение деталей: {current} / {total}","printReady":"Готово · деталей: {count} · уникальных плиток: {tiles} · уникальных блоков: {blocks}","printFailed":"Не удалось построить или сохранить детали.","printNoWebGL":"3D-вид недоступен. Можно открыть плоский вид или скачать STL.","print_pitch":"Размер клетки","print_gap":"Допуски на рамке","print_radius":"Скругление углов","print_chamfer":"Фаска","print_pinGap":"Допуски на штырьках","printPinShape":"Форма штырьков","printRectangularPins":"Прямоугольные","printContourPins":"Контурные","printTrimPins":"Обрезать штырьки","printOrientPins":"Ориентировать штырьки","print_frameHeight":"Высота рамки","print_blockHeight":"Высота блоков","printSingle":"Один STL","printStepFile":"STEP","printBuild3D":"Построить 3D","print_resolution":"Шаг детализации","printTooFine":"Модель слишком велика для этого шага детализации. Увеличьте шаг.","printStepLimited":"Для этой геометрии пока доступен STL.","print_pinHeight":"Высота штырька","print_blockGap":"Зазор под блоком","printBlockGapInvalid":"Зазор под блоком должен быть меньше высоты штырька.","print_frameThickness":"Толщина рамки","print_frameRadius":"Скругление рамки","printFrameRadiusInvalid":"Уменьшите внешнее скругление или увеличьте толщину рамки.","printFrameGroup":"Рамка","printTilesGroup":"Плитки","printBlocksGroup":"Блоки","printTextGroup":"Надписи","printOtherGroup":"Прочее","printRing":"Печатать кольцо","printFrameText":"Надпись на рамке","printTextMode":"Вид надписи","printTextNone":"Нет","printTextRaised":"Выпуклый","printTextEngraved":"Вогнутый","printTextInlay":"Цветной","printTextFont":"Шрифт","printTextSize":"Размер","printTextSpacing":"Межбуквенный интервал","printTextThickness":"Толщина надписи","printTextOffset":"Отступ надписи вверх","printTextDepthInvalid":"Уменьшите толщину надписи, чтобы углубление не дошло до разъёма рамки.","printFramePinGap":"Зазор под блоком рамки должен быть меньше высоты его штырька.","solveStoppedManual":"Поиск остановлен пользователем.","solveStoppedExhausted":"Доступные состояния перебраны, подходящая цель не найдена.","solveStoppedMemory":"Достигнут расчётный лимит памяти ({budget} ГиБ).","solveStoppedStagedGoal":"Не удалось составить полную целевую раскладку для поэтапного поиска.","solveStoppedWorker":"Вычислительный поток IDA* завершился с ошибкой.","solveStoppedUnsolvable":"Для классической доски проверка чётности показала, что цель недостижима.","solveStoppedInvalidRoute":"Найденный маршрут не прошёл проверку ходов или цели.","solveStoppedNoRoute":"Выбранный алгоритм завершил попытки без проверенного решения.","solveStoppedError":"Поиск прерван внутренней ошибкой. {error}","solveStopMethod":"Алгоритм — {method}","solveStopStage":"Этап — {stage}","solveStopPositions":"Позиций: {count}","solveStopDepth":"Глубина поиска: {depth} ходов","solveStopTime":"Время поиска — {time} с","solveStopPriorLimit":"На одной из попыток достигнут лимит памяти ({budget} ГиБ)","solveStopPlayback":"Воспроизведение решения, ход {index} из {total}"},"en":{"printPuzzle":"Print","anaUseMarkers":"Match markers","anaUseColors":"Match colors","anaCompareBoards":"Compare boards","anaNoSymmetricPositions":"No symmetric positions in this sample.","anaPathView":"Solution path","anaTreeView":"Near / far states","anaFilterView":"Filter","anaSymmetry":"Symmetry","anaSymAny":"Any","anaSymVertical":"Vertical reflection","anaSymHorizontal":"Horizontal reflection","anaSymDiagonal":"Diagonal reflection","anaSymRotation":"Rotation","anaNear":"Near states","anaFar":"Far states","anaTreeStep":"{index} / {count} · moves from root: {depth}","anaPair":"Symmetric pair","anaDistance":"Distance between positions: {moves}","anaDistanceChecking":"Calculating the distance between positions…","anaDistanceLimit":"The distance search reached the memory limit.","anaDistanceUnreachable":"The right position is unreachable from the left.","anaDistanceError":"Could not calculate the distance between positions.","anaFilterFound":"Pair {index} / {count}","anaFilterEmpty":"The near and far samples contain no pairs with this symmetry.","anaSavePair":"Create puzzle","anaPairSame":"The start already matches the target.","anaPairChecking":"Checking the path from start to target…","anaPairProgress":"Checking the path from start to target · {count} states","anaPairLimit":"The search reached the memory limit before confirming a path.","anaPairUnreachable":"The target is unreachable from this start.","anaPairName":"{name} — symmetry {index}","anaPositionName":"{name} — variant {index}","anaPairSaved":"Added “{name}” to the catalog · solution: {depth} moves.","anaPairSaveError":"Could not save the puzzle.","adjustmentStep":"Adjustment step","anaMemory":"Memory budget — {budget} GiB · estimated limit — {count} states","anaMemoryReached":"Estimated memory limit reached ({budget} GiB) · {count} states · showing a path of {depth} moves","anaOpen":"Analyzer","anaTitle":"Puzzle analysis","anaSearch":"🔍 Search","anaSwap":"⇄ Swap","anaAuto":"↻ Auto","anaEmpty":"Press Search to find a distant position.","anaSwapped":"Boards swapped. Press Search or Auto.","anaProgress":"Search {round} · {count} states found · depth {depth}","anaDone":"Search complete · {depth} moves · {count} states · {time} s","anaAutoDone":"Auto complete · {round} searches · best distance {depth} moves · {time} s","anaStopped":"Search stopped · showing a path of {depth} moves","anaStoppedEarly":"Search stopped.","anaError":"Could not complete the search.","moves":"Moves","time":"Time","congrats":"Congratulations!","again":"🎲 Play again","close":"Close","puzzles":"Puzzles","tileBlockEditor":"TILE AND BLOCK EDITOR","frameBlockEditor":"FRAME AND BLOCK EDITOR","hintGoalCaption":"Reach the specified arrangement","scramble":"🎲 Scramble","scrambleRandom":"Random scramble","scrambleBfs":"Super scramble","scrambleBfsGoal":"Super scramble… Looking for a solved layout","scrambleBfsProgress":"Super scramble… Moves from solved layout: {depth}","scrambleBfsDone":"Super scramble complete. Moves from solved layout: {depth}","scrambleBfsStopped":"Super scramble stopped. Showing the last discovered layout.","scrambleBfsStoppedEarly":"Super scramble stopped.","scrambleBfsFromCurrent":"Super scramble complete. Moves from starting position: {depth}","scrambleBfsMemory":"Super scramble reached its memory limit. Moves from solved layout: {depth}","scrambleBfsCurrentMemory":"Super scramble reached its memory limit. Moves from starting position: {depth}","scrambleBfsError":"Could not finish the super scramble.","editor":"✎ Editor","undo":"↶ Undo","redo":"↷ Redo","reset":"↺ Reset","name":"Name","size":"Board size","clear":"Clear","launch":"▶ Start","cancel":"Cancel","editNone":"Click a tile to select it. Drag a tile onto another cell to swap tiles or move the empty cell.","editHole":"This cell is empty. Create a tile or drag an existing tile here.","marker":"Marker","tier":"Tower","tile":"Tile","upper":"Block","palette":"Palette","upperShape":"Block shape","circle":"● Circle","shapeCircle":"Circle","square":"■ Square","star":"✦ Star","bars":"✚ Centered tabs","bars2":"⌗ Offset tabs","hook":"Γ Hook","bodySize":"Size (cell width = 100%)","circleDiameter":"Diameter (cell width = 100%)","sideShift":"Side shifts","shift":"Shift (% of side)","length":"Length from center","centerShift":"Offset from center","barRounding":"Rounded ends","thickness":"Thickness","offsetWidth":"⌗ Offset tabs","tabsHint":"Each tab occupies one half of a side. Paired tabs meet at the center; tabs in opposite halves of neighboring tiles may touch without overlapping.","hookHint":"Contact transfers motion to the next tile and along the chain. If any required tile is blocked, the entire move is blocked.","copy":"Copy to clipboard","paste":"Paste from clipboard","delete":"Delete","load":"Load","hint":"Hint","newPuzzle":"New puzzle","clearBoard":"Reset all tiles to a plain board","clearCuts":"Remove side shifts","clearTabs":"Remove tabs","clearHooks":"Remove hooks","shiftTop":"Shift top","shiftRight":"Shift right","shiftBottom":"Shift bottom","shiftLeft":"Shift left","top":"Top","right":"Right","bottom":"Bottom","left":"Left","topLeft":"Top, left","topRight":"Top, right","rightUpper":"Right, upper","rightLower":"Right, lower","bottomLeft":"Bottom, left","bottomRight":"Bottom, right","leftUpper":"Left, upper","leftLower":"Left, lower","appName":"Fifteen Pro","versionLine":"Fifteen Pro · version 3.71","shapeArrow":"Arrow","arrowHead":"Arrowhead size","arrowSharpness":"Sharpness","shapeOffset":"Shift from center","offsetDistance":"Offset distance","scrambleSteps":"Scramble moves","startBoardTitle":"Start board","targetBoardTitle":"Target board","hasTargetBoard":"Has target board","hasFixedFrame":"Has frame","fixedFrameTile":"Fixed frame tile","fixedFrameShape":"Tower on frame","fixedTowerColor":"Tower color","fixedFrameDirection":"Direction / sides","fixedFrameSize":"Size / length","frameShapeNone":"No tower","clearTowersWord1":"Remove","clearTowersWord2":"towers","targetCopyTitle":"Copy start board","targetClearTitle":"Clear target board","targetSwapTitle":"Swap start and target boards","clearAllMarkers":"Remove markers","numberAllMarkers":"Number markers","clearAllTowers":"Remove towers","markerColorLabel":"Color","markerColorBlack":"Black","markerColorWhite":"White","targetSwapNeedsFull":"Fill the target board with all tiles before swapping boards.","targetHelp":"Drag tiles from the start board. Drag within the target board to rearrange; right-click removes a tile.","targetEmpty":"Place at least one tile on the target board.","clearMarker":"Clear marker","addModifier":"Add another modifier","removeModifier":"Remove modifier","aboutTitle":"About","chooseLanguage":"Choose language","pulseLabel":"Pulsation","pulseOn":"On","pulseOff":"Off","copyTileParams":"Copy tile parameters","pasteTileParams":"Paste parameters","copyTileDone":"Tile parameters copied without the marker.","pasteTileDone":"Parameters pasted. The tile marker was preserved.","nothingToPaste":"Clipboard is empty — copy tile parameters first.","collapseSection":"Collapse section","expandSection":"Expand section","frameLabel":"Tile frame","frameNone":"None","frameCircle":"● Circle","frameSquare":"■ Square","developers":"Developers:","puzzleAuthors":"Puzzle authors:","puzzleNumber":"Puzzle {number}","defaultPuzzle":"Puzzle","importName":"Imported puzzle","winSummary":"“{name}” solved","plainStatus":"Drag a tile into the empty cell or click it.","playNamed":"“{name}”. Drag a tile into the empty cell or click it.","editorConflict":"Conflict: tower shapes overlap in the solved layout (marked red). Change the shapes or positions before starting.","editorReady":"Edit the tiles. No conflicts detected — press “Start” when ready.","editorLoaded":"Puzzle “{name}” loaded in the editor. Press “Start” to save it.","copyDone":"Puzzle “{name}” copied to the clipboard.","copyFallback":"Copy the puzzle text manually (Ctrl+C)","pastePrompt":"Paste puzzle text (Ctrl+V)","pasteError":"Could not paste: {error}.","deleteAsk":"Delete puzzle “{name}” from storage?","deleteTitle":"Delete puzzle?","newBoard":"New puzzle","assembled":"Solved! Moves: {moves}, time: {time}.","noMoves":"No legal moves. Press “Undo” or “Reset”.","notNeighbor":"This tile is not next to the empty cell, and its row/column cannot be shifted.","shiftBlocked":"Group move blocked: a required tile cannot continue moving.","undoDone":"Move undone.","redoDone":"Move restored.","scrambleNone":"This board has no legal moves. Change tile shapes in the editor.","scrambleDone":"Shuffling completed in {moves} steps.","resetDone":"Reset: board solved.","solve":"✓ Solve","stop":"✕ Stop","solveRunning":"Solving…","solveProgress":"Solving… {phase}Positions: {count}, time: {time}","solveProgressBfs":"Solving… {phase}Search depth: {depth} moves · time: {time}","solveProgressStaged":"Solving… {phase}Positions: {count} · Search depth: {depth} moves · time: {time}","solveDone":"Solution moves: {moves} · Search time: {time} s","solveFailed":"Could not find a solution. Board left in its current state.","solveAborted":"Solving aborted. Search time: {time} s. Board left in its current state.","computingRest":"Finishing the solution…","retryAttempt":"Attempt {n} of {total}. Rolling back…","retryHeuristic":"Switching to heuristic…","alreadySolvedTitle":"Puzzle is already solved","alreadySolvedText":"Scramble it?","scrambleShort":"🎲 Scramble","pause":"Pause","play":"Play","toStart":"To start","toEnd":"To end","stepBack":"Step back","stepFwd":"Step forward","phaseTopRow":"top row","phaseLeftCol":"left column","phaseBlock":"final block","phaseIda":"IDA*","phaseInit":"init","phaseStagedRemainder4":"remaining 4×4 area","solveStageNumber":"Stage {index}/{total}","solveStageOrder":"Assembly order {index}/{total}","solveStageCandidate":"Candidate {index}/{total}","phaseStagedTopPair":"first two tiles of the top row","phaseStagedLeftPair":"first two tiles of the left column","phaseStagedFinishBfs":"solving the remaining block (BFS)","phaseStagedFinishAstar":"fallback search (A*)","phaseStagedPrepareGoal":"preparing the goal","solveStageRegion":"Goal cells in the region: {count}","deleteTile":"Delete tile","createTile":"＋ Create tile","turnHook":"Mirror hook","hookInward":"Heads inward","hookOutward":"Heads outward","tileDeleted":"Tile deleted. Its cell is now empty.","tileCreated":"Tile created.","noHole":"Leave at least one empty cell so tiles can move.","solverOneHole":"The automatic solver currently requires exactly one empty cell.","hookStemLength":"Stem length","hookWidth":"Protrusion width","author":"Author","chooseAuthor":"Choose author","width":"Board width","height":"Board height","unknownAuthor":"Unknown author","unsupportedSolverSize":"Automatic solving currently supports only 3×3 and 4×4 boards. You can still play and edit this board.","shapeSquare":"Square","shapeStar":"Star","shapeScrew":"Screw","screw":"Screw","screwDiameter":"Diameter (cell width = 100%)","shapeBars":"Centered tabs","shapeBars2":"Offset tabs","shapeHook":"Hook","frameCirclePlain":"Circle","frameSquarePlain":"Square","boardTools":"Board editor","knifeButton":"✂ Knife","bandageButton":"⛓ Bandage","unbindButton":"Unglue","boardModeHelp":"Click a tile to edit it. Knife removes a cell (click again to restore). Bandage joins tiles that share an edge.","knifeHelp":"Knife: click a cell to remove it with its tile. Click again to restore it as empty.","bandageHelp":"Bandage: select a tile, then add edge-adjacent tiles. Purple outlines show bonded tiles.","knifeLast":"Cannot remove all cells or the last empty cell.","bandageAdjacent":"Only tiles sharing an edge with the selected group can be bonded.","bandageWrong":"Cannot bond an empty or removed cell.","bandageBroken":"Bonded tiles must be edge-connected. Fix their positions in the editor.","unsupportedSolverStructure":"Automatic solving for cut-out or bonded boards is not yet supported.","starRotate":"Rotate star","starStraight":"Star","starTurned":"Shuriken","unbindHelp":"Unglue: press the button, then click a bonded tile to detach it from its group.","unbindDone":"Tile detached from the group.","editorBondBlocked":"Cannot move the bonded group: board edge, cut-out, or another bonded group.","phase3x3Bfs":"bidirectional BFS","phaseSpecialBfs":"bond-aware BFS","phaseSpecialCut":"staged search","phaseSpecialAstar":"full-board A*","phaseSpecialCheck":"validating route","phaseSpecialPattern":"ring-pattern search","phaseSpecialMeeting":"meet-in-the-middle search","printTitle":"3D print the puzzle","printDownload":"STL in ZIP","printPlanView":"Top view","print3DView":"3D view","printAssembled":"Assembled","printOnBed":"Parts on bed","printSettings":"Dimensions and clearances, mm","printReset":"Reset settings","printHelp":"Drag with the left button to rotate or the right button to pan. Scroll to zoom. Double-click to reset the view.","printInvalid":"Check the allowed settings ranges.","printBuilding":"Building parts: {current} / {total}","printReady":"Ready · {count} parts · unique tiles: {tiles} · unique blocks: {blocks}","printFailed":"Could not build or save the parts.","printNoWebGL":"The 3D view is unavailable. The top view and STL download are available.","print_pitch":"Cell pitch","print_gap":"Frame clearance","print_radius":"Corner radius","print_chamfer":"Chamfer","print_pinGap":"Pin tolerance","printPinShape":"Pin shape","printRectangularPins":"Rectangular","printContourPins":"Contour","printTrimPins":"Trim pins","printOrientPins":"Orient pins","print_frameHeight":"Frame height","print_blockHeight":"Block height","printSingle":"Single STL","printStepFile":"STEP","printBuild3D":"Build 3D preview","print_resolution":"Detail step","printTooFine":"This model is too large at this detail step. Choose a coarser step.","printStepLimited":"This geometry currently requires STL.","print_pinHeight":"Pin height","print_blockGap":"Clearance under blocks","printBlockGapInvalid":"The clearance under the block must be less than the pin height.","print_frameThickness":"Frame wall thickness","print_frameRadius":"Outer frame corner radius","printFrameRadiusInvalid":"Reduce the outer corner radius or increase the frame wall thickness.","printFrameGroup":"Frame","printTilesGroup":"Tiles","printBlocksGroup":"Blocks","printTextGroup":"Lettering","printOtherGroup":"Other","printRing":"Print ring","printFrameText":"Frame inscription","printTextMode":"Inscription style","printTextNone":"None","printTextRaised":"Raised","printTextEngraved":"Engraved","printTextInlay":"Color inlay","printTextFont":"Font","printTextSize":"Size","printTextSpacing":"Letter spacing","printTextThickness":"Inscription thickness","printTextOffset":"Upward inscription offset","printTextDepthInvalid":"Reduce the inscription thickness so that the recess stays above the frame seam.","printFramePinGap":"The clearance under a frame block must be less than its pin height.","solveStoppedManual":"Search stopped by the user.","solveStoppedExhausted":"The reachable states were explored without matching the goal.","solveStoppedMemory":"The estimated memory limit was reached ({budget} GiB).","solveStoppedStagedGoal":"The staged search could not construct a complete target arrangement.","solveStoppedWorker":"The IDA* worker failed.","solveStoppedUnsolvable":"The classical board failed the parity check for reachability.","solveStoppedInvalidRoute":"The route failed move or goal validation.","solveStoppedNoRoute":"The selected search exhausted its attempts without a verified solution.","solveStoppedError":"An internal error interrupted the search. {error}","solveStopMethod":"Algorithm — {method}","solveStopStage":"Stage — {stage}","solveStopPositions":"Positions: {count}","solveStopDepth":"Search depth: {depth} moves","solveStopTime":"Search time — {time} s","solveStopPriorLimit":"One attempt reached the memory limit ({budget} GiB)","solveStopPlayback":"Solution playback, move {index} of {total}"}};
+var rus_eng = {"ru":{"printPuzzle":"Печать","anaUseMarkers":"Маркеры учитываем","anaUseColors":"Цвета учитываем","anaCompareBoards":"Сравнивать доски","anaNoSymmetricPositions":"В этой выборке нет симметричных позиций.","anaPathView":"Путь решения","anaTreeView":"Ближние / дальние","anaFilterView":"Фильтр","anaSymmetry":"Симметрия","anaSymAny":"Любая","anaSymVertical":"Вертикальное отражение","anaSymHorizontal":"Горизонтальное отражение","anaSymDiagonal":"Диагональное отражение","anaSymRotation":"Поворот","anaNear":"Ближние состояния","anaFar":"Дальние состояния","anaTreeStep":"{index} / {count} · ходов от корня: {depth}","anaPair":"Симметричная пара","anaDistance":"Между позициями: {moves}","anaDistanceChecking":"Считаю расстояние между позициями…","anaDistanceLimit":"Для поиска расстояния достигнут порог памяти.","anaDistanceUnreachable":"Из левой позиции правая недостижима.","anaDistanceError":"Не удалось вычислить расстояние между позициями.","anaFilterFound":"Пара {index} / {count}","anaFilterEmpty":"В выборке из ближних и дальних состояний нет пар с этой симметрией.","anaSavePair":"Создать головоломку","anaPairSame":"Старт и цель уже совпадают.","anaPairChecking":"Проверяю путь от старта к цели…","anaPairProgress":"Проверяю путь от старта к цели · состояний {count}","anaPairLimit":"Путь до цели не подтверждён до достижения порога памяти.","anaPairUnreachable":"Из этой стартовой позиции цель недостижима.","anaPairName":"{name} — симметрия {index}","anaPositionName":"{name} — вариант {index}","anaPairSaved":"В каталог добавлена «{name}» · решение: {depth} ходов.","anaPairSaveError":"Не удалось сохранить головоломку.","adjustmentStep":"Шаг настройки","anaMemory":"Бюджет памяти — {budget} ГиБ · расчётный порог — {count} состояний","anaMemoryReached":"Достигнут расчётный порог памяти ({budget} ГиБ) · состояний {count} · показан путь из {depth} ходов","anaOpen":"Анализатор","anaTitle":"Анализ головоломки","anaSearch":"🔍 Поиск","anaSwap":"⇄ Поменять","anaAuto":"↻ Авто","anaEmpty":"Нажмите «Поиск», чтобы найти дальнюю позицию.","anaSwapped":"Доски поменялись местами. Нажмите «Поиск» или «Авто».","anaProgress":"Поиск {round} · найдено состояний {count} · глубина {depth}","anaDone":"Обход завершён · ходов {depth} · состояний {count} · {time} с","anaAutoDone":"Авто завершено · поисков {round} · лучшее расстояние {depth} ходов · {time} с","anaStopped":"Поиск остановлен · показан найденный путь из {depth} ходов","anaStoppedEarly":"Поиск остановлен.","anaError":"Не удалось завершить поиск.","moves":"Ходы","time":"Время","congrats":"Поздравляем!","again":"🎲 Ещё раз","close":"Закрыть","puzzles":"Головоломки","tileBlockEditor":"РЕДАКТОР ПЛИТОК И БЛОКОВ","frameBlockEditor":"РЕДАКТОР РАМКИ И БЛОКОВ","hintGoalCaption":"Достигните заданного расположения","scramble":"🎲 Перемешать","scrambleRandom":"Перемешивание случайное","scrambleBfs":"Перемешивание BFS","scrambleBfsGoal":"BFS-перемешивание… Поиск собранной раскладки","scrambleBfsProgress":"BFS-перемешивание… Ходов от собранной раскладки: {depth}","scrambleBfsDone":"BFS-перемешивание завершено. Ходов от собранной раскладки: {depth}","scrambleBfsStopped":"BFS-перемешивание остановлено. Показана последняя найденная раскладка.","scrambleBfsStoppedEarly":"BFS-перемешивание остановлено.","scrambleBfsFromCurrent":"BFS-перемешивание завершено. Ходов от исходной позиции: {depth}","scrambleBfsMemory":"Достигнут предел памяти BFS. Ходов от собранной раскладки: {depth}","scrambleBfsCurrentMemory":"Достигнут предел памяти BFS. Ходов от исходной позиции: {depth}","scrambleBfsError":"Не удалось завершить BFS-перемешивание.","editor":"✎ Редактор","undo":"↶ Назад","redo":"↷ Вперёд","reset":"↺ Сброс","name":"Название","size":"Размер поля","clear":"Очистить","launch":"▶ Запустить","cancel":"Отмена","editNone":"Выберите плитку кликом. Чтобы поменять плитки местами (или переставить пустую клетку), перетащите плитку на другую клетку.","editHole":"Это пустая клетка. Можно создать плитку или перетащить сюда существующую.","marker":"Маркер","tier":"Башня","tile":"Плитка","upper":"Блок","palette":"Палитра","upperShape":"Форма блока","circle":"● Круг","shapeCircle":"Круг","square":"■ Квадрат","star":"✦ Звезда","bars":"✚ Выступы по центру","bars2":"⌗ Выступы со сдвигом","hook":"Γ Крюк","bodySize":"Размер (ширина плитки = 100%)","circleDiameter":"Диаметр (ширина плитки = 100%)","sideShift":"Сдвиг сторон","shift":"Сдвиг (% стороны)","length":"Длина от центра","centerShift":"Сдвиг от центра","barRounding":"Скругление","bar2Inset":"Отступ от края","thickness":"Толщина","offsetWidth":"⌗ Выступы со сдвигом","tabsHint":"Каждый выступ занимает свою половину стороны. Два выступа одной стороны примыкают друг к другу; выступы в разных половинах соседних плиток могут касаться без столкновения.","hookHint":"При касании выступов движение передаётся следующей плитке и далее по цепочке. Если любой необходимый участник упирается в препятствие, весь ход блокируется.","copy":"Скопировать в буфер","paste":"Вставить из буфера","delete":"Удалить","load":"Загрузить","hint":"Подсказка","newPuzzle":"Новая головоломка","clearBoard":"Сбросить все плитки к обычной доске","clearCuts":"Убрать срезы","clearTabs":"Убрать выступы","clearHooks":"Убрать крюки","shiftTop":"Сдвиг сверху","shiftRight":"Сдвиг справа","shiftBottom":"Сдвиг снизу","shiftLeft":"Сдвиг слева","top":"Сверху","right":"Справа","bottom":"Снизу","left":"Слева","topLeft":"Сверху, левый","topRight":"Сверху, правый","rightUpper":"Справа, верхний","rightLower":"Справа, нижний","bottomLeft":"Снизу, левый","bottomRight":"Снизу, правый","leftUpper":"Слева, верхний","leftLower":"Слева, нижний","appName":"Про Пятнашки","versionLine":"Про Пятнашки · версия 3.95","shapeArrow":"Стрелка","arrowHead":"Размер стрелки","arrowSharpness":"Острота","shapeOffset":"Сдвиг от центра","offsetDistance":"Расстояние сдвига","scrambleSteps":"Количество ходов скрамбла","startBoardTitle":"Стартовая доска","targetBoardTitle":"Целевая доска","hasTargetBoard":"Есть целевая доска","hasFixedFrame":"Есть рамка","fixedFrameTile":"Неподвижная плитка рамки","fixedFrameShape":"Башня на рамке","fixedTowerColor":"Цвет башни","fixedFrameDirection":"Направление / стороны","fixedFrameSize":"Размер / длина","frameShapeNone":"Нет башни","clearTowersWord1":"Удалить","clearTowersWord2":"башни","targetCopyTitle":"Копировать стартовую доску","targetClearTitle":"Очистить целевую доску","targetSwapTitle":"Поменять местами доски","clearAllMarkers":"Удалить маркеры","numberAllMarkers":"Расставить маркеры","clearAllTowers":"Удалить башни","markerColorLabel":"Цвет","markerColorBlack":"Черный","markerColorWhite":"Белый","targetSwapNeedsFull":"Чтобы поменять доски местами, заполните целевую доску всеми плитками.","targetHelp":"Перетащите плитки со стартовой доски. Для перестановки перетащите плитку на целевой; правый щелчок удаляет плитку.","targetEmpty":"На целевой доске нужно разместить хотя бы одну плитку.","clearMarker":"Очистить маркер","addModifier":"Добавить модификатор","removeModifier":"Удалить модификатор","aboutTitle":"О Программе","chooseLanguage":"выберите язык","pulseLabel":"Пульсация","pulseOn":"Вкл","pulseOff":"Выкл","copyTileParams":"Скопировать параметры плитки","pasteTileParams":"Вставить параметры","copyTileDone":"Параметры плитки скопированы без маркера.","pasteTileDone":"Параметры вставлены. Маркер плитки сохранён.","nothingToPaste":"Буфер пуст — сначала скопируйте параметры плитки.","collapseSection":"Свернуть блок","expandSection":"Развернуть блок","frameLabel":"Рамка плитки","frameNone":"Нет","frameCircle":"● Круг","frameSquare":"■ Квадрат","developers":"Разработчики:","puzzleAuthors":"Авторские головоломки:","puzzleNumber":"Головоломка {number}","defaultPuzzle":"Головоломка","importName":"Импорт","winSummary":"«{name}» собрана","plainStatus":"Тяните плитку к пустой клетке или кликните по ней.","playNamed":"«{name}». Тяните плитку к пустой клетке или кликните по ней.","editorConflict":"Конфликт: башня плиток (красная обводка) пересекается в собранной позиции. Измените форму или переставьте плитки — иначе запустить головоломку нельзя.","editorReady":"Редактор: настройте плитки. Конфликтов нет — можно нажать «Запустить».","editorLoaded":"Головоломка «{name}» загружена в редактор. Нажмите «Запустить», чтобы сохранить.","copyDone":"Головоломка «{name}» скопирована в буфер обмена.","copyFallback":"Скопируйте текст головоломки вручную (Ctrl+C)","pastePrompt":"Вставьте текст головоломки (Ctrl+V)","pasteError":"Не удалось вставить: {error}.","deleteAsk":"Удалить головоломку «{name}» из хранилища?","deleteTitle":"Удалить головоломку?","newBoard":"Новая головоломка","assembled":"Собрано! Ходов: {moves}, время: {time}.","noMoves":"Нет ни одного возможного хода — нажмите «Назад» или «Сброс».","notNeighbor":"Эта плитка не соседствует с пустой клеткой и её ряд/столбец нельзя сдвинуть.","shiftBlocked":"Групповой ход заблокирован: один из участников не может продолжить движение.","undoDone":"Ход отменён.","redoDone":"Ход возвращён.","scrambleNone":"На этой доске нет ни одного допустимого хода — измените форму плиток в редакторе.","scrambleDone":"Перемешивание выполнено за {moves} шагов.","resetDone":"Сброс: доска собрана.","solve":"✓ Решить","stop":"✕ Стоп","solveRunning":"Поиск решения…","solveProgress":"Поиск решения… {phase}Позиций: {count}, время: {time}","solveProgressBfs":"Поиск решения… {phase}Глубина поиска: {depth} ходов · время: {time}","solveProgressStaged":"Поиск решения… {phase}Позиций: {count} · Глубина поиска: {depth} ходов · время: {time}","solveDone":"Ходов в решении: {moves} · Время поиска: {time} с","solveFailed":"Не удалось найти решение. Доска оставлена в текущем состоянии.","solveAborted":"Поиск отменён. Время поиска: {time} с. Доска оставлена в текущем состоянии.","computingRest":"Досчитываю решение…","retryAttempt":"Попытка {n} из {total}. Откат…","retryHeuristic":"Переключение на эвристику…","alreadySolvedTitle":"Головоломка уже собрана","alreadySolvedText":"Перемешать её?","scrambleShort":"🎲 Перемешать","pause":"Пауза","play":"Продолжить","toStart":"В начало","toEnd":"В конец","stepBack":"Шаг назад","stepFwd":"Шаг вперёд","phaseTopRow":"верхний ряд","phaseLeftCol":"левый столбик","phaseBlock":"финальный блок","phaseIda":"IDA*","phaseInit":"подготовка","phaseStagedRemainder4":"оставшаяся область 4×4","solveStageNumber":"Этап {index}/{total}","solveStageOrder":"Порядок сборки {index}/{total}","solveStageCandidate":"Вариант {index}/{total}","phaseStagedTopPair":"первые две плитки верхнего ряда","phaseStagedLeftPair":"первые две плитки левого столбца","phaseStagedFinishBfs":"сборка оставшегося блока (BFS)","phaseStagedFinishAstar":"резервный поиск (A*)","phaseStagedPrepareGoal":"подготовка цели","solveStageRegion":"Целевых ячеек в области: {count}","deleteTile":"Удалить плитку","createTile":"＋ Создать плитку","turnHook":"Отразить крюк","hookInward":"Перекладины внутрь","hookOutward":"Перекладины наружу","tileDeleted":"Плитка удалена. На её месте — пустая клетка.","tileCreated":"Плитка создана.","noHole":"Оставьте хотя бы одну пустую клетку, чтобы можно было двигать плитки.","solverOneHole":"Автоматический решатель пока работает только с одной пустой клеткой.","hookStemLength":"Длина ножки","hookWidth":"Ширина выступа","author":"Автор","chooseAuthor":"Выбрать автора","width":"Ширина поля","height":"Высота поля","unknownAuthor":"Без автора","unsupportedSolverSize":"Автоматический решатель поддерживает только доски 3×3 и 4×4. Играть и редактировать это поле можно.","shapeSquare":"Квадрат","shapeStar":"Звезда","shapeScrew":"Шуруп","screw":"Шуруп","screwDiameter":"Диаметр (ширина плитки = 100%)","shapeBars":"Выступы по центру","shapeBars2":"Выступы со сдвигом","shapeHook":"Крюк","frameCirclePlain":"Круг","frameSquarePlain":"Квадрат","boardTools":"Редактор доски","knifeButton":"✂ Нож","bandageButton":"⛓ Бандаж","unbindButton":"Разъединить","boardModeHelp":"Клик по плитке — редактирование плитки. Нож удаляет клетку (повторный клик восстанавливает). Бандаж соединяет соседние плитки.","knifeHelp":"Нож: нажмите клетку, чтобы удалить её вместе с плиткой. Повторный клик возвращает пустую клетку.","bandageHelp":"Бандаж: выберите первую плитку, затем соседние по общей стороне. Фиолетовый контур показывает склеенные плитки.","knifeLast":"Нельзя удалить все клетки или последнюю пустую клетку.","bandageAdjacent":"Склеивать можно только плитки, имеющие общую сторону с выбранной группой.","bandageWrong":"Нельзя соединять плитку с пустой или удалённой клеткой.","bandageBroken":"Склеенные плитки должны соприкасаться сторонами. Исправьте расположение в редакторе.","unsupportedSolverStructure":"Автоматический решатель для досок с вырезанными клетками или бандажами пока не поддерживается.","starRotate":"Поворот звезды","starStraight":"Звезда","starTurned":"Сюрикен","unbindHelp":"Разъединить: нажмите кнопку, затем щёлкните по забандаженной плитке — она отвяжется от своей группы.","unbindDone":"Плитка отвязана от группы.","editorBondBlocked":"Невозможно перенести связку: край доски, вырез или другая связка.","phase3x3Bfs":"двунаправленный BFS","phaseSpecialBfs":"BFS с бандажами","phaseSpecialCut":"поэтапный поиск","phaseSpecialAstar":"общий поиск A*","phaseSpecialCheck":"проверка маршрута","phaseSpecialPattern":"поиск по кольцам","phaseSpecialMeeting":"встречный поиск","printTitle":"3D-печать головоломки","printDownload":"STL в ZIP","printPlanView":"Плоский вид","printHideBlocks":"Скрыть блоки","printShowPins":"Показать контуры штырьков","print3DView":"3D-вид","printAssembled":"В сборе","printOnBed":"Детали на столе","printInstruction":"Инструкция","printPaper":"Печатать инструкцию","printDownloadInstruction":"Скачать инструкцию","printStart":"Старт","solutionStatLabel":"Решение","gallery":"Галерея","gallerySearch":"Поиск","gallerySearchHint":"Название или автор","galleryGroupSort":"Авторы","galleryBoardSort":"Уровни","galleryDefault":"По умолчанию","galleryByName":"По названию","galleryBySize":"По числу уровней","galleryByMoves":"По числу ходов","galleryUnsolved":"Без решения","galleryByArea":"По размерам","galleryTotal":"Уровней: {total} · встроенных: {builtin} · своих: {local} · без решения: {unsolved}","galleryEmpty":"Уровни не найдены","galleryContents":"Авторы в галерее","printFinish":"Финиш","printShortestTask":"Найдите кратчайшее решение: {moves} {unit}","printBoundedTask":"Найдите решение не более: {moves} {unit}","printOneMove":"хода","printOneMoveCount":"ход","printManyMoves":"ходов","printOtherStartResult":"Автосолвер нашёл решение из {moves} {unit} для другой стартовой позиции","printSettings":"Размеры и допуски, мм","printReset":"Сбросить настройки","printHelp":"Левая кнопка — поворот, правая — сдвиг по горизонтали и вертикали, колесо — масштаб. Двойной щелчок — сброс вида.","printInvalid":"Проверьте диапазоны размеров.","printBuilding":"Построение деталей: {current} / {total}","printReady":"Готово · деталей: {count} · уникальных плиток: {tiles} · уникальных блоков: {blocks}","printFailed":"Не удалось построить или сохранить детали.","printNoWebGL":"3D-вид недоступен. Можно открыть плоский вид или скачать STL.","print_pitch":"Размер клетки","print_gap":"Допуски на рамке","print_radius":"Скругление углов","print_chamfer":"Фаска","print_pinGap":"Допуски на штырьках","printPinShape":"Форма штырьков","printRectangularPins":"Прямоугольные","printContourPins":"Контурные","printTrimPins":"Обрезать штырьки","printOrientPins":"Ориентировать штырьки","print_frameHeight":"Высота рамки","print_blockHeight":"Высота блоков","printSingle":"Один STL","printStepFile":"STEP","printBuild3D":"Построить 3D","print_resolution":"Шаг детализации","printTooFine":"Модель слишком велика для этого шага детализации. Увеличьте шаг.","printStepLimited":"Для этой геометрии пока доступен STL.","print_pinHeight":"Высота штырька","print_blockGap":"Зазор под блоком","printBlockGapInvalid":"Зазор под блоком должен быть меньше высоты штырька.","print_frameThickness":"Толщина рамки","print_frameRadius":"Скругление рамки","printFrameRadiusInvalid":"Уменьшите внешнее скругление или увеличьте толщину рамки.","printFrameGroup":"Рамка","printTilesGroup":"Плитки","printBlocksGroup":"Блоки","printTextGroup":"Надписи","printOtherGroup":"Прочее","printRing":"Печатать кольцо","printFrameText":"Надпись на рамке","printTextMode":"Вид надписи","printTextNone":"Нет","printTextRaised":"Выпуклый","printTextEngraved":"Вогнутый","printTextInlay":"Цветной","printTextFont":"Шрифт","printTextSize":"Размер","printTextSpacing":"Межбуквенный интервал","printTextThickness":"Толщина надписи","printTextOffset":"Отступ надписи вверх","printTextDepthInvalid":"Уменьшите толщину надписи, чтобы углубление не дошло до разъёма рамки.","printFramePinGap":"Зазор под блоком рамки должен быть меньше высоты его штырька.","solveStoppedManual":"Поиск остановлен пользователем.","solveStoppedExhausted":"Доступные состояния перебраны, подходящая цель не найдена.","solveStoppedMemory":"Достигнут расчётный лимит памяти ({budget} ГиБ).","solveStoppedStagedGoal":"Не удалось составить полную целевую раскладку для поэтапного поиска.","solveStoppedWorker":"Вычислительный поток IDA* завершился с ошибкой.","solveStoppedUnsolvable":"Для классической доски проверка чётности показала, что цель недостижима.","solveStoppedInvalidRoute":"Найденный маршрут не прошёл проверку ходов или цели.","solveStoppedNoRoute":"Выбранный алгоритм завершил попытки без проверенного решения.","solveStoppedError":"Поиск прерван внутренней ошибкой. {error}","solveStopMethod":"Алгоритм — {method}","solveStopStage":"Этап — {stage}","solveStopPositions":"Позиций: {count}","solveStopDepth":"Глубина поиска: {depth} ходов","solveStopTime":"Время поиска — {time} с","solveStopPriorLimit":"На одной из попыток достигнут лимит памяти ({budget} ГиБ)","solveStopPlayback":"Воспроизведение решения, ход {index} из {total}"},"en":{"printPuzzle":"Print","anaUseMarkers":"Match markers","anaUseColors":"Match colors","anaCompareBoards":"Compare boards","anaNoSymmetricPositions":"No symmetric positions in this sample.","anaPathView":"Solution path","anaTreeView":"Near / far states","anaFilterView":"Filter","anaSymmetry":"Symmetry","anaSymAny":"Any","anaSymVertical":"Vertical reflection","anaSymHorizontal":"Horizontal reflection","anaSymDiagonal":"Diagonal reflection","anaSymRotation":"Rotation","anaNear":"Near states","anaFar":"Far states","anaTreeStep":"{index} / {count} · moves from root: {depth}","anaPair":"Symmetric pair","anaDistance":"Distance between positions: {moves}","anaDistanceChecking":"Calculating the distance between positions…","anaDistanceLimit":"The distance search reached the memory limit.","anaDistanceUnreachable":"The right position is unreachable from the left.","anaDistanceError":"Could not calculate the distance between positions.","anaFilterFound":"Pair {index} / {count}","anaFilterEmpty":"The near and far samples contain no pairs with this symmetry.","anaSavePair":"Create puzzle","anaPairSame":"The start already matches the target.","anaPairChecking":"Checking the path from start to target…","anaPairProgress":"Checking the path from start to target · {count} states","anaPairLimit":"The search reached the memory limit before confirming a path.","anaPairUnreachable":"The target is unreachable from this start.","anaPairName":"{name} — symmetry {index}","anaPositionName":"{name} — variant {index}","anaPairSaved":"Added “{name}” to the catalog · solution: {depth} moves.","anaPairSaveError":"Could not save the puzzle.","adjustmentStep":"Adjustment step","anaMemory":"Memory budget — {budget} GiB · estimated limit — {count} states","anaMemoryReached":"Estimated memory limit reached ({budget} GiB) · {count} states · showing a path of {depth} moves","anaOpen":"Analyzer","anaTitle":"Puzzle analysis","anaSearch":"🔍 Search","anaSwap":"⇄ Swap","anaAuto":"↻ Auto","anaEmpty":"Press Search to find a distant position.","anaSwapped":"Boards swapped. Press Search or Auto.","anaProgress":"Search {round} · {count} states found · depth {depth}","anaDone":"Search complete · {depth} moves · {count} states · {time} s","anaAutoDone":"Auto complete · {round} searches · best distance {depth} moves · {time} s","anaStopped":"Search stopped · showing a path of {depth} moves","anaStoppedEarly":"Search stopped.","anaError":"Could not complete the search.","moves":"Moves","time":"Time","congrats":"Congratulations!","again":"🎲 Play again","close":"Close","puzzles":"Puzzles","tileBlockEditor":"TILE AND BLOCK EDITOR","frameBlockEditor":"FRAME AND BLOCK EDITOR","hintGoalCaption":"Reach the specified arrangement","scramble":"🎲 Scramble","scrambleRandom":"Random scramble","scrambleBfs":"Super scramble","scrambleBfsGoal":"Super scramble… Looking for a solved layout","scrambleBfsProgress":"Super scramble… Moves from solved layout: {depth}","scrambleBfsDone":"Super scramble complete. Moves from solved layout: {depth}","scrambleBfsStopped":"Super scramble stopped. Showing the last discovered layout.","scrambleBfsStoppedEarly":"Super scramble stopped.","scrambleBfsFromCurrent":"Super scramble complete. Moves from starting position: {depth}","scrambleBfsMemory":"Super scramble reached its memory limit. Moves from solved layout: {depth}","scrambleBfsCurrentMemory":"Super scramble reached its memory limit. Moves from starting position: {depth}","scrambleBfsError":"Could not finish the super scramble.","editor":"✎ Editor","undo":"↶ Undo","redo":"↷ Redo","reset":"↺ Reset","name":"Name","size":"Board size","clear":"Clear","launch":"▶ Start","cancel":"Cancel","editNone":"Click a tile to select it. Drag a tile onto another cell to swap tiles or move the empty cell.","editHole":"This cell is empty. Create a tile or drag an existing tile here.","marker":"Marker","tier":"Tower","tile":"Tile","upper":"Block","palette":"Palette","upperShape":"Block shape","circle":"● Circle","shapeCircle":"Circle","square":"■ Square","star":"✦ Star","bars":"✚ Centered tabs","bars2":"⌗ Offset tabs","hook":"Γ Hook","bodySize":"Size (cell width = 100%)","circleDiameter":"Diameter (cell width = 100%)","sideShift":"Side shifts","shift":"Shift (% of side)","length":"Length from center","centerShift":"Offset from center","barRounding":"Rounded ends","bar2Inset":"Edge inset","thickness":"Thickness","offsetWidth":"⌗ Offset tabs","tabsHint":"Each tab occupies one half of a side. Paired tabs meet at the center; tabs in opposite halves of neighboring tiles may touch without overlapping.","hookHint":"Contact transfers motion to the next tile and along the chain. If any required tile is blocked, the entire move is blocked.","copy":"Copy to clipboard","paste":"Paste from clipboard","delete":"Delete","load":"Load","hint":"Hint","newPuzzle":"New puzzle","clearBoard":"Reset all tiles to a plain board","clearCuts":"Remove side shifts","clearTabs":"Remove tabs","clearHooks":"Remove hooks","shiftTop":"Shift top","shiftRight":"Shift right","shiftBottom":"Shift bottom","shiftLeft":"Shift left","top":"Top","right":"Right","bottom":"Bottom","left":"Left","topLeft":"Top, left","topRight":"Top, right","rightUpper":"Right, upper","rightLower":"Right, lower","bottomLeft":"Bottom, left","bottomRight":"Bottom, right","leftUpper":"Left, upper","leftLower":"Left, lower","appName":"Fifteen Pro","versionLine":"Fifteen Pro · version 3.95","shapeArrow":"Arrow","arrowHead":"Arrowhead size","arrowSharpness":"Sharpness","shapeOffset":"Shift from center","offsetDistance":"Offset distance","scrambleSteps":"Scramble moves","startBoardTitle":"Start board","targetBoardTitle":"Target board","hasTargetBoard":"Has target board","hasFixedFrame":"Has frame","fixedFrameTile":"Fixed frame tile","fixedFrameShape":"Tower on frame","fixedTowerColor":"Tower color","fixedFrameDirection":"Direction / sides","fixedFrameSize":"Size / length","frameShapeNone":"No tower","clearTowersWord1":"Remove","clearTowersWord2":"towers","targetCopyTitle":"Copy start board","targetClearTitle":"Clear target board","targetSwapTitle":"Swap start and target boards","clearAllMarkers":"Remove markers","numberAllMarkers":"Number markers","clearAllTowers":"Remove towers","markerColorLabel":"Color","markerColorBlack":"Black","markerColorWhite":"White","targetSwapNeedsFull":"Fill the target board with all tiles before swapping boards.","targetHelp":"Drag tiles from the start board. Drag within the target board to rearrange; right-click removes a tile.","targetEmpty":"Place at least one tile on the target board.","clearMarker":"Clear marker","addModifier":"Add another modifier","removeModifier":"Remove modifier","aboutTitle":"About","chooseLanguage":"Choose language","pulseLabel":"Pulsation","pulseOn":"On","pulseOff":"Off","copyTileParams":"Copy tile parameters","pasteTileParams":"Paste parameters","copyTileDone":"Tile parameters copied without the marker.","pasteTileDone":"Parameters pasted. The tile marker was preserved.","nothingToPaste":"Clipboard is empty — copy tile parameters first.","collapseSection":"Collapse section","expandSection":"Expand section","frameLabel":"Tile frame","frameNone":"None","frameCircle":"● Circle","frameSquare":"■ Square","developers":"Developers:","puzzleAuthors":"Puzzle authors:","puzzleNumber":"Puzzle {number}","defaultPuzzle":"Puzzle","importName":"Imported puzzle","winSummary":"“{name}” solved","plainStatus":"Drag a tile into the empty cell or click it.","playNamed":"“{name}”. Drag a tile into the empty cell or click it.","editorConflict":"Conflict: tower shapes overlap in the solved layout (marked red). Change the shapes or positions before starting.","editorReady":"Edit the tiles. No conflicts detected — press “Start” when ready.","editorLoaded":"Puzzle “{name}” loaded in the editor. Press “Start” to save it.","copyDone":"Puzzle “{name}” copied to the clipboard.","copyFallback":"Copy the puzzle text manually (Ctrl+C)","pastePrompt":"Paste puzzle text (Ctrl+V)","pasteError":"Could not paste: {error}.","deleteAsk":"Delete puzzle “{name}” from storage?","deleteTitle":"Delete puzzle?","newBoard":"New puzzle","assembled":"Solved! Moves: {moves}, time: {time}.","noMoves":"No legal moves. Press “Undo” or “Reset”.","notNeighbor":"This tile is not next to the empty cell, and its row/column cannot be shifted.","shiftBlocked":"Group move blocked: a required tile cannot continue moving.","undoDone":"Move undone.","redoDone":"Move restored.","scrambleNone":"This board has no legal moves. Change tile shapes in the editor.","scrambleDone":"Shuffling completed in {moves} steps.","resetDone":"Reset: board solved.","solve":"✓ Solve","stop":"✕ Stop","solveRunning":"Solving…","solveProgress":"Solving… {phase}Positions: {count}, time: {time}","solveProgressBfs":"Solving… {phase}Search depth: {depth} moves · time: {time}","solveProgressStaged":"Solving… {phase}Positions: {count} · Search depth: {depth} moves · time: {time}","solveDone":"Solution moves: {moves} · Search time: {time} s","solveFailed":"Could not find a solution. Board left in its current state.","solveAborted":"Solving aborted. Search time: {time} s. Board left in its current state.","computingRest":"Finishing the solution…","retryAttempt":"Attempt {n} of {total}. Rolling back…","retryHeuristic":"Switching to heuristic…","alreadySolvedTitle":"Puzzle is already solved","alreadySolvedText":"Scramble it?","scrambleShort":"🎲 Scramble","pause":"Pause","play":"Play","toStart":"To start","toEnd":"To end","stepBack":"Step back","stepFwd":"Step forward","phaseTopRow":"top row","phaseLeftCol":"left column","phaseBlock":"final block","phaseIda":"IDA*","phaseInit":"init","phaseStagedRemainder4":"remaining 4×4 area","solveStageNumber":"Stage {index}/{total}","solveStageOrder":"Assembly order {index}/{total}","solveStageCandidate":"Candidate {index}/{total}","phaseStagedTopPair":"first two tiles of the top row","phaseStagedLeftPair":"first two tiles of the left column","phaseStagedFinishBfs":"solving the remaining block (BFS)","phaseStagedFinishAstar":"fallback search (A*)","phaseStagedPrepareGoal":"preparing the goal","solveStageRegion":"Goal cells in the region: {count}","deleteTile":"Delete tile","createTile":"＋ Create tile","turnHook":"Mirror hook","hookInward":"Heads inward","hookOutward":"Heads outward","tileDeleted":"Tile deleted. Its cell is now empty.","tileCreated":"Tile created.","noHole":"Leave at least one empty cell so tiles can move.","solverOneHole":"The automatic solver currently requires exactly one empty cell.","hookStemLength":"Stem length","hookWidth":"Protrusion width","author":"Author","chooseAuthor":"Choose author","width":"Board width","height":"Board height","unknownAuthor":"Unknown author","unsupportedSolverSize":"Automatic solving currently supports only 3×3 and 4×4 boards. You can still play and edit this board.","shapeSquare":"Square","shapeStar":"Star","shapeScrew":"Screw","screw":"Screw","screwDiameter":"Diameter (cell width = 100%)","shapeBars":"Centered tabs","shapeBars2":"Offset tabs","shapeHook":"Hook","frameCirclePlain":"Circle","frameSquarePlain":"Square","boardTools":"Board editor","knifeButton":"✂ Knife","bandageButton":"⛓ Bandage","unbindButton":"Unglue","boardModeHelp":"Click a tile to edit it. Knife removes a cell (click again to restore). Bandage joins tiles that share an edge.","knifeHelp":"Knife: click a cell to remove it with its tile. Click again to restore it as empty.","bandageHelp":"Bandage: select a tile, then add edge-adjacent tiles. Purple outlines show bonded tiles.","knifeLast":"Cannot remove all cells or the last empty cell.","bandageAdjacent":"Only tiles sharing an edge with the selected group can be bonded.","bandageWrong":"Cannot bond an empty or removed cell.","bandageBroken":"Bonded tiles must be edge-connected. Fix their positions in the editor.","unsupportedSolverStructure":"Automatic solving for cut-out or bonded boards is not yet supported.","starRotate":"Rotate star","starStraight":"Star","starTurned":"Shuriken","unbindHelp":"Unglue: press the button, then click a bonded tile to detach it from its group.","unbindDone":"Tile detached from the group.","editorBondBlocked":"Cannot move the bonded group: board edge, cut-out, or another bonded group.","phase3x3Bfs":"bidirectional BFS","phaseSpecialBfs":"bond-aware BFS","phaseSpecialCut":"staged search","phaseSpecialAstar":"full-board A*","phaseSpecialCheck":"validating route","phaseSpecialPattern":"ring-pattern search","phaseSpecialMeeting":"meet-in-the-middle search","printTitle":"3D print the puzzle","printDownload":"STL in ZIP","printPlanView":"Top view","printHideBlocks":"Hide blocks","printShowPins":"Show pin outlines","print3DView":"3D view","printAssembled":"Assembled","printOnBed":"Parts on bed","printInstruction":"Instructions","printPaper":"Print instructions","printDownloadInstruction":"Download instructions","printStart":"Start","solutionStatLabel":"Solution","gallery":"Gallery","gallerySearch":"Search","gallerySearchHint":"Title or author","galleryGroupSort":"Authors","galleryBoardSort":"Levels","galleryDefault":"Default","galleryByName":"By name","galleryBySize":"By level count","galleryByMoves":"By move count","galleryUnsolved":"Unsolved only","galleryByArea":"By board size","galleryTotal":"Levels: {total} · built-in: {builtin} · custom: {local} · unsolved: {unsolved}","galleryEmpty":"No levels found","galleryContents":"Gallery authors","printFinish":"Finish","printShortestTask":"Find the shortest solution: {moves} {unit}","printBoundedTask":"Find a solution in no more than: {moves} {unit}","printOneMove":"move","printManyMoves":"moves","printOtherStartResult":"The solver found a solution for a different starting position in {moves} {unit}","printSettings":"Dimensions and clearances, mm","printReset":"Reset settings","printHelp":"Drag with the left button to rotate or the right button to pan. Scroll to zoom. Double-click to reset the view.","printInvalid":"Check the allowed settings ranges.","printBuilding":"Building parts: {current} / {total}","printReady":"Ready · {count} parts · unique tiles: {tiles} · unique blocks: {blocks}","printFailed":"Could not build or save the parts.","printNoWebGL":"The 3D view is unavailable. The top view and STL download are available.","print_pitch":"Cell pitch","print_gap":"Frame clearance","print_radius":"Corner radius","print_chamfer":"Chamfer","print_pinGap":"Pin tolerance","printPinShape":"Pin shape","printRectangularPins":"Rectangular","printContourPins":"Contour","printTrimPins":"Trim pins","printOrientPins":"Orient pins","print_frameHeight":"Frame height","print_blockHeight":"Block height","printSingle":"Single STL","printStepFile":"STEP","printBuild3D":"Build 3D preview","print_resolution":"Detail step","printTooFine":"This model is too large at this detail step. Choose a coarser step.","printStepLimited":"This geometry currently requires STL.","print_pinHeight":"Pin height","print_blockGap":"Clearance under blocks","printBlockGapInvalid":"The clearance under the block must be less than the pin height.","print_frameThickness":"Frame wall thickness","print_frameRadius":"Outer frame corner radius","printFrameRadiusInvalid":"Reduce the outer corner radius or increase the frame wall thickness.","printFrameGroup":"Frame","printTilesGroup":"Tiles","printBlocksGroup":"Blocks","printTextGroup":"Lettering","printOtherGroup":"Other","printRing":"Print ring","printFrameText":"Frame inscription","printTextMode":"Inscription style","printTextNone":"None","printTextRaised":"Raised","printTextEngraved":"Engraved","printTextInlay":"Color inlay","printTextFont":"Font","printTextSize":"Size","printTextSpacing":"Letter spacing","printTextThickness":"Inscription thickness","printTextOffset":"Upward inscription offset","printTextDepthInvalid":"Reduce the inscription thickness so that the recess stays above the frame seam.","printFramePinGap":"The clearance under a frame block must be less than its pin height.","solveStoppedManual":"Search stopped by the user.","solveStoppedExhausted":"The reachable states were explored without matching the goal.","solveStoppedMemory":"The estimated memory limit was reached ({budget} GiB).","solveStoppedStagedGoal":"The staged search could not construct a complete target arrangement.","solveStoppedWorker":"The IDA* worker failed.","solveStoppedUnsolvable":"The classical board failed the parity check for reachability.","solveStoppedInvalidRoute":"The route failed move or goal validation.","solveStoppedNoRoute":"The selected search exhausted its attempts without a verified solution.","solveStoppedError":"An internal error interrupted the search. {error}","solveStopMethod":"Algorithm — {method}","solveStopStage":"Stage — {stage}","solveStopPositions":"Positions: {count}","solveStopDepth":"Search depth: {depth} moves","solveStopTime":"Search time — {time} s","solveStopPriorLimit":"One attempt reached the memory limit ({budget} GiB)","solveStopPlayback":"Solution playback, move {index} of {total}"}};
 
 var LAST_STATUS = null, LAST_DIALOG = null;
 var pulseOn = true;
@@ -1696,6 +1781,9 @@ function copyModDirections(source, defaults, legacySize=defaults.length) {
   if (!Array.isArray(source) || (source.length !== defaults.length && source.length !== legacySize)) return defaults;
   return defaults.map(function(_,i){return source[i] ? 1 : 0;});
 }
+function bar2InsetOf(tile) {
+  return Number.isFinite(tile.bar2Inset) ? Math.max(-.5,Math.min(.4,tile.bar2Inset)) : .1;
+}
 function makeExtraMod(kind, source) {
   source = source || {};
   if (kind === 'bars') return {
@@ -1709,6 +1797,7 @@ function makeExtraMod(kind, source) {
   if (kind === 'bars2') return {
     bl2: source.bl2 == null ? 0.60 : source.bl2,
     bar2Shift: source.bar2Shift || 0,
+    bar2Inset: bar2InsetOf(source),
     bar2Round: !!source.bar2Round,
     thick: source.thick == null ? 1 : source.thick,
     sides2: copyModDirections(source.sides2,[0,0,0,0,0,0,0,0])
@@ -1744,7 +1833,7 @@ function extraModsKey(t) {
   var x = t.extraMods;
   return x ? JSON.stringify([
     (x.bars || []).map(function(e){return [e.bl,e.barShift||0,e.barWidth,e.sides.join(''),+!!e.barRound];}),
-    (x.bars2 || []).map(function(e){return [e.bl2,e.bar2Shift||0,e.thick,e.sides2.join(''),+!!e.bar2Round];}),
+    (x.bars2 || []).map(function(e){return [e.bl2,e.bar2Shift||0,bar2InsetOf(e),e.thick,e.sides2.join(''),+!!e.bar2Round];}),
     (x.hook || []).map(function(e){return [e.hooks.join(''),e.hookThick,e.hookLength,e.hookWidth,e.hookOut?1:0];}),
     (x.arrow||[]).map(function(e){return [e.arrowSides.join(''),e.arrowLength,e.arrowShift,e.arrowThick,e.arrowHead,arrowSharpnessOf(e)];})
   ]) : '';
@@ -1771,7 +1860,7 @@ function newTile(marker) {
   return {
     marker: marker, markerColor: 'black', color: '#ffffff', upColor: UP_DEFAULT, upper: false,
     body: 'none', cr: 0.60, sq: 0.70, star: 1.20, starTilt: false, bodyShiftDir: -1, bodyShift: 0, screw:false, screwCr:0.30, screwDir:-1, screwShift:0, arrow: false, arrowSides: [1,0,0,0], arrowLength: .8, arrowShift: 0, arrowThick: .25, arrowHead: .50, arrowSharpness: .5, bond: 0, thick: 1.00, ch: [0, 0, 0, 0], cut: 0.30,
-    bars: false, bl: 0.60, barShift: 0, barWidth: 0.70, bars2: false, bl2: 0.60, bar2Shift: 0,
+    bars: false, bl: 0.60, barShift: 0, barWidth: 0.70, bars2: false, bl2: 0.60, bar2Shift: 0, bar2Inset: 0.10,
     barRound:false, bar2Round:false,
     sides: [1, 1, 1, 1, 0, 0, 0, 0], sides2: [1, 1, 1, 1, 1, 1, 1, 1],
     frame: 'none',
@@ -1893,6 +1982,7 @@ function puzzleToText(p) {
       if (t.bars2) {
         o.push('bars2=' + Math.round(t.bl2 * 100) + ':' + t.sides2.join(''));
         if (t.bar2Round) o.push('bar2round=1');
+        if (bar2InsetOf(t) !== .1) o.push('bar2inset=' + Math.round(bar2InsetOf(t)*100));
         if (Math.abs(t.bar2Shift || 0) > EPS) o.push('bar2shift=' + Math.round(t.bar2Shift * 100));
         if (Math.abs((t.thick === undefined ? 1 : t.thick) - 1) > EPS) o.push('thick=' + Math.round(t.thick * 100));
       }
@@ -1918,7 +2008,9 @@ function puzzleToText(p) {
         o.push('barsx='+Math.round(e.bl*100)+':'+sidesToLetters(e.sides,BAR_DIRECTIONS)+':'+Math.round((e.barShift||0)*100)+':'+Math.round(e.barWidth*100)+(e.barRound?':1':''));
       });
       (t.extraMods.bars2 || []).forEach(function(e) {
-        o.push('bars2x='+Math.round(e.bl2*100)+':'+e.sides2.join('')+':'+Math.round((e.bar2Shift||0)*100)+':'+Math.round(e.thick*100)+(e.bar2Round?':1':''));
+        var inset=bar2InsetOf(e);
+        var tail=inset!==.1 ? ':'+(e.bar2Round?1:0)+':'+Math.round(inset*100) : (e.bar2Round?':1':'');
+        o.push('bars2x='+Math.round(e.bl2*100)+':'+e.sides2.join('')+':'+Math.round((e.bar2Shift||0)*100)+':'+Math.round(e.thick*100)+tail);
       });
       (t.extraMods.hook || []).forEach(function(e) {
         o.push('hookx='+e.hooks.join('')+':'+Math.round(e.hookThick*100)+':'+(e.hookOut?1:0)+':'+Math.round(e.hookLength*100)+':'+Math.round(e.hookWidth*100));
@@ -2003,8 +2095,9 @@ function applyOpts(t, optStr) {
       // repeated keys append another entry rather than replacing the last one.
       var kind = k === 'barsx' ? 'bars' : k === 'bars2x' ? 'bars2' : 'hook';
       var needed = kind === 'hook' ? 5 : 4;
+      var inset = kind === 'bars2' && parts.length === needed + 2 ? parts.pop() : '10';
       var rounded = kind !== 'hook' && parts.length === needed + 1 ? parts.pop() : '0';
-      if (parts.length !== needed || !/^[01]$/.test(rounded) ||
+      if (parts.length !== needed || !/^[01]$/.test(rounded) || inset === '' || !Number.isFinite(+inset) ||
           (kind !== 'hook' && !Number.isFinite(+parts[0])) ||
           (kind === 'bars' && !Array.from(parts[1].toUpperCase()).every(dir=>BAR_DIRECTIONS.includes(dir))) ||
           (kind === 'bars2' && !/^[01]{8}$/.test(parts[1])) ||
@@ -2027,6 +2120,7 @@ function applyOpts(t, optStr) {
         e.bar2Shift=clampN(+parts[2],-50,50)/100;
         e.thick=clampN(+parts[3],20,150)/100;
         e.bar2Round=rounded==='1';
+        e.bar2Inset=bar2InsetOf({bar2Inset: +inset/100});
       } else {
         e.hooks=parts[0].split('').map(Number);
         e.hookThick=clampN(+parts[1],30,60)/100;
@@ -2069,6 +2163,7 @@ function applyOpts(t, optStr) {
     }
     else if (k === 'barshift') { t.barShift = clampN(num, -50, 50) / 100; }
     else if (k === 'bar2shift') { t.bar2Shift = clampN(num, -50, 50) / 100; }
+    else if (k === 'bar2inset') { t.bar2Inset = bar2InsetOf({bar2Inset: num/100}); }
     else if (k === 'cut') { t.cut = clampN(num, -50, 50) / 100; t.ch = lettersToSides(parts[1]); }
     else if (k === 'bars') { t.bars = true; t.bl = clampN(num, 30, 150) / 100; t.sides = lettersToSides(parts[1],BAR_DIRECTIONS); }
     else if (k === 'bars2') {
@@ -2273,14 +2368,10 @@ function shapesOf(t, cx, cy) {
     var head=Math.max(.1,Math.min(1,t.arrowHead == null ? .5 : t.arrowHead));
     for(var as=0;as<4;as++)if(A[as]&&len>inner+.01){
       var span=len-inner;
-      // Slide the shoulders along the shaft while preserving its width,
-      // the full head width, and the locations of the tip and tail.
-      var oldHeadLen=Math.max(.06,Math.min(span*.8,head*.50));
-      var sharpness=arrowSharpnessOf(t);
-      var headLen=sharpness<=.5
-        ? oldHeadLen*(.45+1.1*sharpness)
-        : oldHeadLen+(Math.max(oldHeadLen,span*.93)-oldHeadLen)*(2*sharpness-1);
-      var hw=Math.max(thick*1.35,thick*(1+head*2));
+      var headLen=Math.min(span*.8,Math.max(.06,head*.50));
+      // Higher sharpness narrows the head around the unchanged shaft.
+      var headFlare=Math.max(.35,head*2);
+      var hw=thick*(1+headFlare*(1.5-arrowSharpnessOf(t)));
       var pts=[[inner,-thick/2],[len-headLen,-thick/2],[len-headLen,-hw/2],[len,0],[len-headLen,hw/2],[len-headLen,thick/2],[inner,thick/2]];
       var angle=(as-1)*Math.PI/2; // R=1, T=0, B=2, L=3
       o.push({k:'p',pts:pts.map(function(q){return[cx+q[0]*Math.cos(angle)-q[1]*Math.sin(angle),cy+q[0]*Math.sin(angle)+q[1]*Math.cos(angle)];})});
@@ -2300,12 +2391,14 @@ function shapesOf(t, cx, cy) {
   }
   if (t.bars2) {
     var s2 = t.sides2, L2 = t.bl2, innerEdge2 = t.bar2Shift || 0, side, k;
+    var outer = .5 - bar2InsetOf(t);
     if (innerEdge2 < L2 - 1e-9) for (side = 0; side < 4; side++) {
       for (k = 0; k < 2; k++) {
         if (!s2[side * 2 + k]) continue;
         var factor = t.thick === undefined ? 1 : t.thick;
         var inner = G.OW * (1 - factor);
-        var lo = k ? inner : -G.OW, hi = k ? G.OW : -inner;
+        var lo = k ? inner : -outer, hi = k ? outer : -inner;
+        if(hi-lo<=EPS)continue;
         // The shifted halves keep their screen order on opposite sides.
         if(side>=2){var mirrored=-hi;hi=-lo;lo=mirrored;}
         o.push(protrusionShape(cx,cy,BAR_AXES[side],innerEdge2,L2,lo,hi,t.bar2Round));
@@ -2320,7 +2413,7 @@ function shapesOf(t, cx, cy) {
       // crucial for identical drawing, collisions and solver transitions.
       var mock = {upper:true,body:'none',bars:false,bars2:false};
       if (kind === 'bars') { mock.bars=true; mock.bl=e.bl; mock.barShift=e.barShift; mock.barWidth=e.barWidth; mock.barRound=e.barRound; mock.sides=e.sides; }
-      else if (kind === 'bars2') { mock.bars2=true; mock.bl2=e.bl2; mock.bar2Shift=e.bar2Shift; mock.thick=e.thick; mock.bar2Round=e.bar2Round; mock.sides2=e.sides2; }
+      else if (kind === 'bars2') { mock.bars2=true; mock.bl2=e.bl2; mock.bar2Shift=e.bar2Shift; mock.bar2Inset=e.bar2Inset; mock.thick=e.thick; mock.bar2Round=e.bar2Round; mock.sides2=e.sides2; }
       else if(kind==='arrow'){mock.arrow=true;mock.arrowSides=e.arrowSides;mock.arrowLength=e.arrowLength;mock.arrowShift=e.arrowShift;mock.arrowThick=e.arrowThick;mock.arrowHead=e.arrowHead;mock.arrowSharpness=arrowSharpnessOf(e);}
       else { mock.hooks=e.hooks; mock.hookThick=e.hookThick; mock.hookLength=e.hookLength; mock.hookWidth=e.hookWidth; mock.hookOut=e.hookOut; }
       var extraShapes = shapesOf(mock,cx,cy);
@@ -2373,7 +2466,7 @@ function geometryKey(t) {
   var hk = t.hooks ? t.hooks.join('') : '00000000';
   return [t.upper ? 1 : 0, t.body, t.cr, t.sq, t.star, t.starTilt ? 1 : 0, t.bodyShiftDir == null ? -1 : t.bodyShiftDir, t.bodyShift || 0, t.arrow ? 1 : 0, (t.arrowSides||[]).join(''), t.arrowLength, t.arrowShift, t.arrowThick, t.arrowHead, arrowSharpnessOf(t), t.cut, t.ch.join(''),
     t.bars ? 1 : 0, t.bl, t.barShift || 0, t.barWidth === undefined ? 0.70 : t.barWidth, t.sides.join(''), +!!t.barRound,
-    t.bars2 ? 1 : 0, t.bl2, t.bar2Shift || 0, t.thick === undefined ? 1 : t.thick, t.sides2.join(''), +!!t.bar2Round,
+    t.bars2 ? 1 : 0, t.bl2, t.bar2Shift || 0, bar2InsetOf(t), t.thick === undefined ? 1 : t.thick, t.sides2.join(''), +!!t.bar2Round,
     t.frame || 'none', hk, t.hookThick === undefined ? 0.5 : t.hookThick, t.hookOut ? 1 : 0, 'hook-178', hookLengthOf(t), hookWidthOf(t), HOOK_EDGE_SHIFT, hookGeometryDelta(), extraModsKey(t)].join('|');
 }
 function shapeBounds(s) {
@@ -2909,8 +3002,8 @@ const KL_CONTOUR_R = 0.14, KL_CONTOUR_RJ = 0.18;
   }
 
 
-function contourCellsFromIndices(indices) {
-  return indices.map(function(pos) { return [pos % n, Math.floor(pos / n)]; });
+function contourCellsFromIndices(indices, width=n) {
+  return indices.map(function(pos) { return [pos % width, Math.floor(pos / width)]; });
 }
 function contourPathForIndices(indices, inset) {
   return buildContourPath(contourCellsFromIndices(indices), S, S, inset || 0, false);
@@ -3005,7 +3098,7 @@ function tileSig(t) {
       t.body === 'circle' ? t.cr : t.body === 'star' ? t.star + '/' + (t.starTilt ? 45 : 0) : t.body === 'square' ? t.sq + '/' + t.ch.join('') + '/' + t.cut : 0,
       t.screw ? (t.screwCr + '/' + (t.screwDir == null ? -1 : t.screwDir) + '/' + (t.screwShift||0)) : '-',
       t.bars ? t.sides.join('') + '@' + t.bl + '@' + (t.barShift || 0) + '@' + (t.barWidth === undefined ? 0.70 : t.barWidth) + '@' + (+!!t.barRound) : '-',
-      t.bars2 ? t.sides2.join('') + '@' + t.bl2 + '@' + (t.bar2Shift || 0) + '@' + (t.thick === undefined ? 1 : t.thick) + '@' + (+!!t.bar2Round) : '-', 
+      t.bars2 ? t.sides2.join('') + '@' + t.bl2 + '@' + (t.bar2Shift || 0) + '@' + bar2InsetOf(t) + '@' + (t.thick === undefined ? 1 : t.thick) + '@' + (+!!t.bar2Round) : '-', 
       t.hooks ? t.hooks.join('') + '@' + (t.hookThick === undefined ? 0.5 : t.hookThick) + '@' + (t.hookOut ? 1 : 0) + '@' + hookLengthOf(t) + '@' + hookWidthOf(t) : '-',
       extraModsKey(t));
   } else s.push('-');
@@ -4072,6 +4165,7 @@ function updateUI() {
   $('editBtn').disabled = locked;
   $('hintBtn').disabled = locked;
   $('addPuzBtn').disabled = locked;
+  $('galleryBtn').disabled = solveRunning || scrambleRunning;
   $('undoRedoRow').classList.toggle('hidden', mode !== 'play' || playing);
   board.classList.toggle('solved', mode === 'play' && hist.length > 0 && isSolved() && !pb);
   board.classList.toggle('pulse', mode === 'play' && pulseOn && !scrambleRunning);
@@ -4083,6 +4177,7 @@ function updateUI() {
   $('editPanel').classList.toggle('hidden', mode !== 'edit');
   $('aboutBlock').classList.toggle('hidden', mode !== 'play');
   $('hintBtn').style.visibility = mode === 'play' ? 'visible' : 'hidden';
+  updateSolutionStat();
   updateSolveButtonLabel();
   // Keep Solve accessible for custom dimensions and combined modifiers.
   // Unsupported positions fail with a precise search status rather than
@@ -4187,6 +4282,22 @@ function puzzleCatalogueStack(stack, locked) {
   return wrapper;
 }
 
+function puzzleAuthorGroups() {
+  var groups = new Map(), ordering = ['Classic', 'Minoru Abe', 'Vladimir Yaroslavskiy', 'Evgeniy Grigoriev'];
+  puzzles.forEach(function(p, i) {
+    var author = (p.author || '').trim() || tr('unknownAuthor');
+    if (!groups.has(author)) groups.set(author, []);
+    groups.get(author).push({p:p, i:i});
+  });
+  var names = Array.from(groups.keys());
+  names.sort(function(a,b) {
+    var ia = ordering.indexOf(a), ib = ordering.indexOf(b);
+    if (ia >= 0 || ib >= 0) return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
+    return a.localeCompare(b, UI_LANG);
+  });
+  return {groups,names};
+}
+
 function renderList() {
   // Count built-ins and LocalStorage levels separately. The count is refreshed
   // whenever the catalogue is rendered (import, add, delete, language change).
@@ -4200,18 +4311,7 @@ function renderList() {
   // Selecting another puzzle is allowed while reviewing a calculated solution.
   // Keep the catalogue locked while an active search owns the board.
   var locked = solveRunning || scrambleBfsRunning;
-  var groups = new Map(), ordering = ['Classic', 'Minoru Abe', 'Vladimir Yaroslavskiy', 'Evgeniy Grigoriev'];
-  puzzles.forEach(function(p, i) {
-    var author = (p.author || '').trim() || tr('unknownAuthor');
-    if (!groups.has(author)) groups.set(author, []);
-    groups.get(author).push({p:p, i:i});
-  });
-  var names = Array.from(groups.keys());
-  names.sort(function(a,b) {
-    var ia = ordering.indexOf(a), ib = ordering.indexOf(b);
-    if (ia >= 0 || ib >= 0) return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
-    return a.localeCompare(b, UI_LANG);
-  });
+  var {groups,names}=puzzleAuthorGroups();
   names.forEach(function(author) {
     var section = document.createElement('section');
     section.className = 'puzgroup';
@@ -4259,6 +4359,195 @@ function renderList() {
     host.appendChild(section);
   });
 }
+
+const galleryDialog=$('galleryDialog');
+let galleryPreviewObserver=null;
+
+function galleryPreviews({p,i}) {
+  const views=document.createElement('div'), paired=hasTargetLayout(p);
+  views.className='gallery-previews';
+  for(const side of paired?['start','target']:['start']) {
+    const view=document.createElement('div'), canvas=document.createElement('canvas');
+    view.className='gallery-preview';
+    canvas.style.setProperty('--gallery-ratio',p.n+' / '+puzzleRows(p));
+    canvas.dataset.level=String(i);
+    canvas.dataset.side=side;
+    canvas.setAttribute('aria-hidden','true');
+    view.append(canvas);
+    if(paired) {
+      const label=document.createElement('span');
+      label.className='gallery-preview-label';
+      label.textContent=tr(side==='start'?'printStart':'printFinish');
+      view.append(label);
+    }
+    views.append(view);
+  }
+  return views;
+}
+
+function galleryCard(entry) {
+  const {p,i,result}=entry;
+  const card=document.createElement('button'), title=document.createElement('span');
+  const meta=document.createElement('span');
+  card.type='button';
+  card.className='gallery-card';
+  if(i===cur)card.setAttribute('aria-current','true');
+  title.className='gallery-card-title';
+  title.textContent=p.name||tr('puzzleNumber',{number:i+1});
+  meta.className='gallery-card-meta';
+  meta.textContent=p.n+'×'+puzzleRows(p);
+  card.append(title,galleryPreviews(entry));
+  if(result) {
+    const count=document.createElement('span');
+    count.className='gallery-card-result'+(result.bfs?' shortest':'');
+    count.textContent=tr('solutionStatLabel')+' '+result.moves;
+    card.append(count);
+  }
+  card.append(meta);
+  card.addEventListener('click',()=>{
+    galleryDialog.close();
+    if(i!==cur)selectPuzzle(i);
+  });
+  return card;
+}
+
+function galleryVersionCards(entries, grid) {
+  const families=new Map();
+  for(const entry of entries) {
+    const raw=entry.p.name||'', base=printPuzzleTitle(raw);
+    const key=base!==raw.trim()?base.toLocaleLowerCase(UI_LANG):entry.i;
+    if(!families.has(key))families.set(key,{base,versions:[]});
+    families.get(key).versions.push(entry);
+  }
+  for(const {base,versions} of families.values()) {
+    if(versions.length===1) {
+      grid.append(galleryCard(versions[0]));
+      continue;
+    }
+    const stack=document.createElement('details'), summary=document.createElement('summary');
+    const title=document.createElement('span'), cards=document.createElement('div');
+    stack.className='gallery-stack';
+    title.className='gallery-card-title';
+    title.textContent=base+' · '+versions.length;
+    summary.append(title,galleryPreviews(versions[0]));
+    const first=versions[0].p, rows=puzzleRows(first);
+    if(versions.every(({p})=>p.n===first.n&&puzzleRows(p)===rows)) {
+      const meta=document.createElement('span');
+      meta.className='gallery-card-meta';
+      meta.textContent=first.n+'×'+rows;
+      summary.append(meta);
+    }
+    cards.className='gallery-versions';
+    for(const entry of versions)cards.append(galleryCard(entry));
+    stack.append(summary,cards);
+    grid.append(stack);
+  }
+}
+
+function paintGalleryPreviews(host) {
+  galleryPreviewObserver?.disconnect();
+  const paint=canvas=>{
+    const p=puzzles[Number(canvas.dataset.level)];
+    drawMini(canvas,canvas.dataset.side==='target'?p.targetLayout:p.layout,p,true);
+  };
+  const canvases=host.querySelectorAll('canvas[data-level]');
+  if(typeof IntersectionObserver==='function') {
+    galleryPreviewObserver=new IntersectionObserver((entries,observer)=>{
+      for(const {target,isIntersecting} of entries)if(isIntersecting) {
+        observer.unobserve(target);
+        paint(target);
+      }
+    },{root:galleryDialog,rootMargin:'160px'});
+    canvases.forEach(canvas=>galleryPreviewObserver.observe(canvas));
+  } else canvases.forEach(paint);
+}
+
+function gallerySearchTerms() {
+  return $('galleryQuery').value.toLocaleLowerCase(UI_LANG).trim().split(/\s+/).filter(Boolean);
+}
+
+function galleryMatchesSearch(puzzle,author,terms) {
+  const text=((puzzle.name||'')+' '+author).toLocaleLowerCase(UI_LANG);
+  return terms.every(term=>text.includes(term));
+}
+
+function renderGallery() {
+  const host=$('galleryLevels'), toc=$('galleryAuthors');
+  const terms=gallerySearchTerms();
+  const onlyUnsolved=$('galleryOnlyUnsolved').checked;
+  const byArea=$('galleryByArea').checked;
+  const {groups,names}=puzzleAuthorGroups();
+  const compare=(a,b)=>a.localeCompare(b,UI_LANG,{numeric:true,sensitivity:'base'});
+  const groupOrder=$('galleryGroupOrder').value, boardOrder=$('galleryBoardOrder').value;
+  const displayed=names.map(author=>{
+    const entries=groups.get(author).map(entry=>({...entry,result:sessionSolverResult(entry.p)}))
+      .filter(({p,result})=>(!onlyUnsolved||!result)&&
+        galleryMatchesSearch(p,author,terms));
+    if(boardOrder==='name')entries.sort((a,b)=>compare(a.p.name||'',b.p.name||''));
+    if(boardOrder==='moves')entries.sort((a,b)=>
+      (a.result?.moves??Infinity)-(b.result?.moves??Infinity)||compare(a.p.name||'',b.p.name||''));
+    if(byArea)entries.sort((a,b)=>a.p.n*puzzleRows(a.p)-b.p.n*puzzleRows(b.p));
+    return {author,entries};
+  }).filter(({entries})=>entries.length);
+  if(groupOrder==='name')displayed.sort((a,b)=>compare(a.author,b.author));
+  if(groupOrder==='size')displayed.sort((a,b)=>b.entries.length-a.entries.length||compare(a.author,b.author));
+
+  host.replaceChildren();
+  toc.replaceChildren();
+  let total=0,builtin=0,unsolved=0;
+  for(const {author,entries} of displayed) {
+    const jump=document.createElement('button'), section=document.createElement('section');
+    const heading=document.createElement('h3'), grid=document.createElement('div');
+    const caption=author+' · '+entries.length;
+    jump.type='button';
+    jump.className='btn sm gallery-author-link';
+    jump.textContent=heading.textContent=caption;
+    heading.tabIndex=-1;
+    jump.addEventListener('click',()=>{
+      heading.focus({preventScroll:true});
+      section.scrollIntoView({block:'start'});
+    });
+    section.className='gallery-group';
+    grid.className='gallery-grid';
+    galleryVersionCards(entries,grid);
+    section.append(heading,grid);
+    toc.append(jump);
+    host.append(section);
+    total+=entries.length;
+    builtin+=entries.filter(({p})=>isBuiltinPuzzle(p)).length;
+    unsolved+=entries.filter(({result})=>!result).length;
+  }
+  $('gallerySummary').textContent=total?tr('galleryTotal',{total,builtin,local:total-builtin,unsolved}):tr('galleryEmpty');
+  paintGalleryPreviews(host);
+}
+
+function openGallery() {
+  if(mode!=='play'||busy||drag||solveRunning||scrambleRunning||galleryDialog.open)return;
+  closeWin();
+  closeHint();
+  closeScrambleMenu();
+  closeSolverSelectMenu();
+  const search=$('galleryQuery'), onlyUnsolved=$('galleryOnlyUnsolved');
+  search.placeholder=tr('gallerySearchHint');
+  if(!galleryMatchesSearch(cfg,(cfg.author||'').trim()||tr('unknownAuthor'),gallerySearchTerms()))search.value='';
+  if(onlyUnsolved.checked&&sessionSolverResult(cfg))onlyUnsolved.checked=false;
+  galleryDialog.showModal();
+  renderGallery();
+  const card=$('galleryLevels').querySelector('.gallery-card[aria-current="true"]');
+  if(card) {
+    const stack=card.closest('details');
+    if(stack)stack.open=true;
+    card.focus({preventScroll:true});
+    card.scrollIntoView({block:'center'});
+  }
+}
+
+$('galleryBtn').addEventListener('click',openGallery);
+$('galleryQuery').addEventListener('input',event=>{if(!event.isComposing)renderGallery();});
+$('galleryQuery').addEventListener('compositionend',renderGallery);
+for(const id of ['galleryGroupOrder','galleryBoardOrder','galleryByArea','galleryOnlyUnsolved'])
+  $(id).addEventListener('change',renderGallery);
+galleryDialog.addEventListener('close',()=>galleryPreviewObserver?.disconnect());
 
 function selectPuzzle(i) {
   if(busy || drag)return;
@@ -4319,15 +4608,54 @@ function rrect(ctx, x, y, w, h, r) {
   ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + r, y, r);
   ctx.closePath();
 }
-function drawMini(previewCanvas,previewLayout) {
+function fitMiniOverhang(ctx,puzzle,layout,width,height,hasFrame) {
+  const cols=puzzle.n, rows=puzzleRows(puzzle);
+  const inset=hasFrame?Math.min(width,height)*.105:0;
+  const innerWidth=width-2*inset, innerHeight=height-2*inset;
+  const pad=innerWidth*.035;
+  const cell=Math.min((innerWidth-2*pad)/cols,(innerHeight-2*pad)/rows);
+  const originX=(width-cols*cell)/2, originY=(height-rows*cell)/2;
+  const margin=Math.max(2,cell*.06), depth=Math.max(2,cell*.04);
+  let left=0,top=0,right=width,bottom=height;
+  function include(x0,y0,x1,y1) {
+    left=Math.min(left,originX+x0*cell-margin);
+    top=Math.min(top,originY+y0*cell-margin);
+    right=Math.max(right,originX+x1*cell+margin);
+    bottom=Math.max(bottom,originY+y1*cell+margin+depth);
+  }
+  function includeTile(tile,x,y) {
+    if(tile?.upper) {
+      const {x0,y0,x1,y1}=groupBounds(shapesOf(tile,x,y));
+      include(x0,y0,x1,y1);
+    }
+    if(tile?.screw) {
+      const screw=screwVisualSpec(tile);
+      const sx=x+(screw.left-50)*UPK/100, sy=y+(screw.top-50)*UPK/100;
+      const size=screw.size*UPK/100;
+      include(sx,sy,sx+size,sy+size);
+    }
+  }
+  layout.forEach((id,i)=>includeTile(puzzle.tiles[id],i%cols+.5,Math.floor(i/cols)+.5));
+  if(hasFrame)puzzle.frameTiles.forEach((tile,i)=>{
+    if(isFrameIndex(i,cols,rows))includeTile(tile,i%(cols+2)-.5,Math.floor(i/(cols+2))-.5);
+  });
+  const fullWidth=right-left, fullHeight=bottom-top;
+  const scale=Math.min(width/fullWidth,height/fullHeight);
+  ctx.translate((width-fullWidth*scale)/2-left*scale,(height-fullHeight*scale)/2-top*scale);
+  ctx.scale(scale,scale);
+}
+
+function drawMini(previewCanvas,previewLayout,puzzle=cfg,fitOverhang=false) {
+  var n=puzzle.n, boardRows=puzzleRows(puzzle);
   var cv = previewCanvas || $('miniCanvas'), W = cv.clientWidth || 220;
   var H = cv.clientHeight || (previewCanvas ? W * boardRows / n : W);
-  var targetLayout = previewLayout || cfg.layout, dpr = window.devicePixelRatio || 1;
+  var targetLayout = previewLayout || puzzle.layout, dpr = window.devicePixelRatio || 1;
   cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
   var ctx = cv.getContext('2d');
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, W, H);
-  var previewHasFrame=frameTilesEnabled();
+  var previewHasFrame=puzzle.frameTiles?.length===(n+2)*(boardRows+2);
+  if(fitOverhang)fitMiniOverhang(ctx,puzzle,targetLayout,W,H,previewHasFrame);
   if(previewHasFrame){
     // The hint is a single bitmap: reserve space for the fixed rim within it.
     // The normal board stays exactly the same for puzzles without a rim.
@@ -4344,6 +4672,7 @@ function drawMini(previewCanvas,previewLayout) {
   }
   var pad = W * 0.035, s = Math.min((W - 2 * pad)/n,(H - 2 * pad)/boardRows), g = Math.max(1, s * 0.03), i, t, r, c, id;
   var hasPreviewCuts=targetLayout.indexOf(-2)>=0;
+  var cutClip=false;
   if(!hasPreviewCuts){
     rrect(ctx,0.5,0.5,W-1,H-1,Math.min(W,H)*.06);
     ctx.fillStyle='#a5b0c7';ctx.fill();
@@ -4355,6 +4684,7 @@ function drawMini(previewCanvas,previewLayout) {
     for(var ci=0;ci<targetLayout.length;ci++)if(targetLayout[ci]!==-2)liveCells.push([ci%n,Math.floor(ci/n)]);
     var outline=buildContourPath(liveCells,s,s,-Math.min(.12,Math.max(0,pad-1)/s),false);
     if(outline){
+      cutClip=true;
       ctx.save();ctx.translate(pad,pad);
       var outlinePath=new Path2D(outline);
       ctx.fillStyle='#a5b0c7';ctx.fill(outlinePath,'evenodd');
@@ -4365,14 +4695,14 @@ function drawMini(previewCanvas,previewLayout) {
   var bondGroups = new Map(), bondedCells = new Set();
   targetLayout.forEach(function(id, pos) {
     if (id < 0) return;
-    var bond = cfg.tiles[id].bond;
+    var bond = puzzle.tiles[id].bond;
     if (!(bond > 0)) return;
     if (!bondGroups.has(bond)) bondGroups.set(bond, []);
     bondGroups.get(bond).push(pos);
   });
   bondGroups.forEach(function(cells) {
     if (cells.length < 2) return;
-    var d = buildContourPath(contourCellsFromIndices(cells), s, s, Math.min(0.24, g / s), false);
+    var d = buildContourPath(contourCellsFromIndices(cells,n), s, s, Math.min(0.24, g / s), false);
     if (!d) return;
     var contour = new Path2D(d);
     ctx.save();
@@ -4381,11 +4711,11 @@ function drawMini(previewCanvas,previewLayout) {
     ctx.clip(contour, 'evenodd');
     cells.forEach(function(pos) {
       bondedCells.add(pos);
-      ctx.fillStyle = cfg.tiles[targetLayout[pos]].color;
+      ctx.fillStyle = puzzle.tiles[targetLayout[pos]].color;
       ctx.fillRect((pos % n) * s, Math.floor(pos / n) * s, s + 0.25, s + 0.25);
     });
     ctx.restore();
-    ctx.strokeStyle = shade(cfg.tiles[targetLayout[cells[0]]].color, -0.5);
+    ctx.strokeStyle = shade(puzzle.tiles[targetLayout[cells[0]]].color, -0.5);
     ctx.lineWidth = Math.max(0.5, s * 0.018);
     ctx.lineJoin = 'round';
     ctx.stroke(contour);
@@ -4398,7 +4728,7 @@ function drawMini(previewCanvas,previewLayout) {
     rrect(ctx, pad + c * s + g, pad + r * s + g, s - 2 * g, s - 2 * g, s * 0.14);
     if (id === -2) continue;
     if (id < 0) { ctx.fillStyle = 'rgba(15,25,60,.20)'; ctx.fill(); continue; }
-    t = cfg.tiles[id];
+    t = puzzle.tiles[id];
     if (t.frame && t.frame !== 'none') {
       ctx.fillStyle = '#ffffff'; ctx.fill();
       ctx.strokeStyle = shade(t.color, -0.5); ctx.lineWidth = 1.5; ctx.stroke();
@@ -4443,14 +4773,15 @@ function drawMini(previewCanvas,previewLayout) {
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   for (i = 0; i < n * boardRows; i++) {
     id = targetLayout[i];
-    if (id < 0 || cfg.tiles[id].upper) continue;
-    t = cfg.tiles[id]; r = Math.floor(i / n); c = i % n;
+    if (id < 0 || puzzle.tiles[id].upper) continue;
+    t = puzzle.tiles[id]; r = Math.floor(i / n); c = i % n;
     drawMarkerText(t, pad + (c + 0.5) * s, pad + (r + 0.5) * s + s * 0.02);
   }
+  if(fitOverhang&&cutClip){ctx.restore();cutClip=false;}
   for (i = 0; i < n * boardRows; i++) {
     id = targetLayout[i];
-    if (id < 0 || !cfg.tiles[id].upper) continue;
-    t = cfg.tiles[id]; r = Math.floor(i / n); c = i % n;
+    if (id < 0 || !puzzle.tiles[id].upper) continue;
+    t = puzzle.tiles[id]; r = Math.floor(i / n); c = i % n;
     var shp = shapesOf(t, c + 0.5, r + 0.5), th = Math.max(2, s * 0.04), k;
     ctx.fillStyle = shade(t.upColor, -0.45);
     ctx.strokeStyle = shade(t.upColor, -0.6); ctx.lineWidth = Math.max(2, s * 0.035);
@@ -4464,8 +4795,8 @@ function drawMini(previewCanvas,previewLayout) {
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   for (i = 0; i < n * boardRows; i++) {
     id = targetLayout[i];
-    if (id < 0 || !cfg.tiles[id].upper) continue;
-    t = cfg.tiles[id]; r = Math.floor(i / n); c = i % n;
+    if (id < 0 || !puzzle.tiles[id].upper) continue;
+    t = puzzle.tiles[id]; r = Math.floor(i / n); c = i % n;
     drawMarkerText(t, pad + (c + 0.5) * s, pad + (r + 0.5) * s + s * 0.02);
   }
   // Fixed towers belong to the *same* puzzle as the board and must be shown
@@ -4497,9 +4828,9 @@ function drawMini(previewCanvas,previewLayout) {
     ctx.lineCap='round';ctx.stroke();
   }
   if(previewHasFrame){
-    for(var fi=0;fi<cfg.frameTiles.length;fi++){
+    for(var fi=0;fi<puzzle.frameTiles.length;fi++){
       if(!isFrameIndex(fi,n,boardRows))continue;
-      var ft=cfg.frameTiles[fi];
+      var ft=puzzle.frameTiles[fi];
       if(!ft || !ft.upper)continue;
       var row=Math.floor(fi/(n+2))-1,col=fi%(n+2)-1;
       var frameShapes=shapesOf(ft,col+.5,row+.5);
@@ -4522,10 +4853,10 @@ function drawMini(previewCanvas,previewLayout) {
   // The mini preview must show screws on movable tiles as well.
   for(var mi=0;mi<targetLayout.length;mi++){
     var mtid=targetLayout[mi];
-    if(mtid>=0 && cfg.tiles[mtid].screw)
-      miniScrew(cfg.tiles[mtid],mi%n,Math.floor(mi/n));
+    if(mtid>=0 && puzzle.tiles[mtid].screw)
+      miniScrew(puzzle.tiles[mtid],mi%n,Math.floor(mi/n));
   }
-  if(hasPreviewCuts)ctx.restore();
+  if(cutClip)ctx.restore();
   if(previewHasFrame)ctx.restore();
 }
 
@@ -4869,6 +5200,8 @@ function updateEditor() {
     $('barWidthRange').value = Math.round((t.barWidth === undefined ? 0.70 : t.barWidth) * 100); $('barWidthVal').textContent = Math.round((t.barWidth === undefined ? 0.70 : t.barWidth) * 100) + '%';
     $('bl2Range').value = Math.round(t.bl2 * 100); $('bl2Val').textContent = Math.round(t.bl2 * 100) + '%';
     $('bar2ShiftRange').value = Math.round((t.bar2Shift || 0) * 100); $('bar2ShiftVal').textContent = Math.round((t.bar2Shift || 0) * 100) + '%';
+    var insetPercent=Math.round(bar2InsetOf(t)*100);
+    $('bar2InsetRange').value=insetPercent; $('bar2InsetVal').textContent=insetPercent+'%';
     $('hookWidthRange').value = Math.round(hookWidthOf(t) * 100); $('hookWidthVal').textContent = Math.round(hookWidthOf(t) * 100) + '%';
     $('hookLengthRange').value = Math.round(hookLengthOf(t) * 100); $('hookLengthVal').textContent = Math.round(hookLengthOf(t) * 100) + '%';
     $('hookThickRange').value = Math.round((t.hookThick || 0.5) * 100); $('hookThickVal').textContent = Math.round((t.hookThick || 0.5) * 100) + '%';
@@ -4909,7 +5242,7 @@ function updateExtraModCollapse(block) {
 
 var EXTRA_INPUT_FIELDS = {
   bars: {blRange:'bl',barShiftRange:'barShift',barWidthRange:'barWidth',barRound:'barRound'},
-  bars2: {bl2Range:'bl2',bar2ShiftRange:'bar2Shift',thickRange:'thick',bar2Round:'bar2Round'},
+  bars2: {bl2Range:'bl2',bar2ShiftRange:'bar2Shift',bar2InsetRange:'bar2Inset',thickRange:'thick',bar2Round:'bar2Round'},
   hook: {hookWidthRange:'hookWidth',hookLengthRange:'hookLength',hookThickRange:'hookThick'},
   arrow:{arrowLengthRange:'arrowLength',arrowShiftRange:'arrowShift',arrowThickRange:'arrowThick',arrowHeadRange:'arrowHead',arrowSharpnessRange:'arrowSharpness'}
 };
@@ -5775,6 +6108,26 @@ function resetGame() {
 
 /* ===== Решатель ===== */
 var solveRunning = false, solveAbort = false;
+const sessionSolverResults = new Map();
+
+function solverResultLevelKey(puzzle) {
+  return puzzle.builtinId || puzzle.userId || puzzle;
+}
+
+function updateSolutionStat() {
+  const result=mode==='play'&&cfg?sessionSolverResult(cfg):null;
+  $('solutionStat').hidden=!result;
+  $('solutionMovesEl').textContent=result?.moves??'';
+}
+
+function sessionSolverResult(puzzle) {
+  const result=sessionSolverResults.get(solverResultLevelKey(puzzle));
+  return result&&result.signature===solverBoardSignature(puzzle)?result:null;
+}
+
+function solverBoardSignature(puzzle) {
+  return JSON.stringify([puzzle.n,puzzleRows(puzzle),puzzle.layout,puzzle.targetLayout,puzzle.tiles,puzzle.frameTiles]);
+}
 var cancelSolverWorker = null;
 var SOLVE_STEP_MS = 130;
 var greedyShuffle = false;
@@ -7730,7 +8083,7 @@ async function specialOlympicSearch(start,ctx){
 async function specialFindRoute(start,method){
   try {
   var ctx=specialSolverContext();
-  if(ctx.key(start)===ctx.goalKey)return [];
+  if(ctx.key(start)===ctx.goalKey)return {route:[],bfs:false};
   // Count independent pieces: the bond group acts as a rigid unit. The small
   // configurations get BFS first, larger ones use staged boundary searches.
   var bondGroups=new Set(),singles=0;
@@ -7756,12 +8109,13 @@ async function specialFindRoute(start,method){
     if(!route||solveAbort)return null;
     solverProgressSetLabel('phaseSpecialCheck');
     route=specialSimplifyRoute(start,route,ctx);
-    return specialValidateRoute(start,route,ctx)?route:null;
+    return specialValidateRoute(start,route,ctx)?{route,bfs:method==='specialBfs'}:null;
   }
   if(units<=10){
     solverAttemptDescription='';solverProgressSetLabel('phaseSpecialBfs');
     route=await specialBFS(start,ctx);
   }
+  var bfs=!!route;
   // Complete the last part of the route by meeting an independently
   // generated goal-side BFS fringe (same legal game moves in both searches).
   if(!route && !solveAbort && ctx.rigidBarBoard){
@@ -7786,7 +8140,7 @@ async function specialFindRoute(start,method){
   if(!route || solveAbort)return null;
   solverProgressSetLabel('phaseSpecialCheck');
   route=specialSimplifyRoute(start,route,ctx);
-  return specialValidateRoute(start,route,ctx)?route:null;
+  return specialValidateRoute(start,route,ctx)?{route,bfs}:null;
   } finally {
     // Release search-local successors before the next attempt or level switch.
     if(ctx && ctx.neighborsMemo)ctx.neighborsMemo.clear();
@@ -8022,7 +8376,7 @@ async function findStagedTargetRoute(initial,goalLayout){
 }
 async function solveTargetBoard(records,animateStep) {
   var useBFS = cfg.tiles.length <= 12 && selectedSolverMethod==='auto';
-  var initial=layout.slice(),route=null;
+  var initial=layout.slice(),route=null,bfs=false;
   var stagedGoal=selectedSolverMethod==='targetAstar'?null:targetStagedGoal(initial);
   if(!stagedGoal&&selectedSolverMethod==='targetStaged'){
     noteSolverStop('solveStoppedStagedGoal');
@@ -8038,6 +8392,7 @@ async function solveTargetBoard(records,animateStep) {
     solverProgressSetLabel(useBFS ? 'phase3x3Bfs' : 'phaseSpecialAstar');
     if (useBFS && solverProgress) solverProgressFlush();
     route=useBFS ? await targetForwardBFS(initial) : await targetSearchRoute(initial);
+    bfs=useBFS;
   }
   if(!route||solveAbort)return false;
   var check=initial.slice();
@@ -8047,7 +8402,7 @@ async function solveTargetBoard(records,animateStep) {
     applyMotionRecord(check,motionRecord(plan),false);
   }
   if(!targetMatches(check,cfg)){noteSolverStop('solveStoppedInvalidRoute');return false;}
-  showVerifiedSolverRoute(records.length+route.length);
+  showVerifiedSolverRoute(records.length+route.length,bfs);
   for(var j=0;j<route.length;j++){
     if(solveAbort||!await specialApplyMove(route[j],records,animateStep))return false;
   }
@@ -8076,9 +8431,10 @@ async function specialApplyMove(step,records,animateStep){
 }
 async function solveSpecialBoard(records,animateStep){
   var start=layout.slice();
-  var route=await specialFindRoute(start,selectedSolverMethod);
-  if(!route || solveAbort)return false;
-  showVerifiedSolverRoute(records.length+route.length);
+  var result=await specialFindRoute(start,selectedSolverMethod);
+  if(!result || solveAbort)return false;
+  var route=result.route;
+  showVerifiedSolverRoute(records.length+route.length,result.bfs);
   for(var i=0;i<route.length;i++){
     if(solveAbort || !await specialApplyMove(route[i],records,animateStep))return false;
     if((i&15)===0 && pb && (pb.precompute || pb.jumpToEnd))await solverSleep(0);
@@ -8104,13 +8460,14 @@ async function solve4x4(records, animateStep, goalLayout) {
     solverStagedPhase('phaseStagedFinishBfs',1,1);
     planned=await bidirectionalBFS(initial,goalLayout,{});
   }
+  var bfs=!!planned;
   if(!planned && !solveAbort)planned=await stagedSearch4x4(initial,goalLayout);
   solverAttemptDescription='';
   if(solveAbort)return false;
   if(!planned || !solverValidatePath(initial,planned,goalLayout,{}))return false;
   planned = simplifySolverMoves(initial, planned);
   if(!solverValidatePath(initial,planned,goalLayout,{}))return false;
-  showVerifiedSolverRoute(records.length+planned.length);
+  showVerifiedSolverRoute(records.length+planned.length,bfs);
   if(!await animatePlannedSlides(planned,records,animateStep))return false;
   return isSolved();
 }
@@ -8206,15 +8563,14 @@ async function solveSmallTargetBFS(records,animateStep) {
   var start=layout.slice(),moves=await findSmallTargetRoute(start);
   if(!moves || solveAbort)return false;
   moves=simplifySolverMoves(start,moves);
-  if(!solverValidatePath(start,moves, (function(){
-    var check=start.slice();
-    for(var i=0;i<moves.length;i++){
-      var h=check.indexOf(-1),c=moves[i];
-      var t=check[h];check[h]=check[c];check[c]=t;
-    }
-    return check;
-  })(), {}))return false;
-  showVerifiedSolverRoute(records.length+moves.length);
+  var check=start.slice();
+  for(var i=0;i<moves.length;i++){
+    var hole=check.indexOf(-1),cell=moves[i];
+    check[hole]=check[cell];
+    check[cell]=-1;
+  }
+  if(!targetMatches(check,cfg)||!solverValidatePath(start,moves,check,{}))return false;
+  showVerifiedSolverRoute(records.length+moves.length,true);
   if(!await animatePlannedSlides(moves,records,animateStep))return false;
   return isSolved();
 }
@@ -8222,13 +8578,15 @@ async function solveSmallTargetBFS(records,animateStep) {
 async function solveSmallBidirectionalBFS(records, animateStep) {
   solverProgressSetLabel('phase3x3Bfs');
   if (solverProgress) solverProgressFlush();
-  var moves = await bidirectionalBFS(layout, cfg.layout, {}, solverEquivalentTypes());
+  var types=solverEquivalentTypes();
+  var moves = await bidirectionalBFS(layout, cfg.layout, {}, types);
   if (!moves) {
     if(!solverStopped)noteSolverStop('solveStoppedExhausted');
     return false;
   }
   moves = simplifySolverMoves(layout, moves);
-  showVerifiedSolverRoute(records.length+moves.length);
+  if(!solverValidatePath(layout,moves,cfg.layout,{},types))return false;
+  showVerifiedSolverRoute(records.length+moves.length,true);
   if(!await animatePlannedSlides(moves,records,animateStep))return false;
   return true;
 }
@@ -8396,7 +8754,7 @@ async function solveBondedBidirectional(records,animateStep){
   if(solverProgress)solverProgressFlush();
   var start=layout.slice(),moves=goal?await bondedBidirectionalBFS(start,goal):await targetForwardBFS(start);
   if(!moves||solveAbort)return false;
-  showVerifiedSolverRoute(records.length+moves.length);
+  showVerifiedSolverRoute(records.length+moves.length,true);
   for(var i=0;i<moves.length;i++)if(!await specialApplyMove(moves[i],records,animateStep))return false;
   return isSolved();
 }
@@ -8458,8 +8816,14 @@ function solverSolvedStatus(moves){
   var time=(Math.max(0,(solverFoundAt??Date.now())-solverStartedAt)/1000).toFixed(1);
   return msg('solveDone',{moves:moves,time:time});
 }
-function showVerifiedSolverRoute(moves) {
+function showVerifiedSolverRoute(moves,bfs=false) {
   solverFoundAt=Date.now();
+  if(pb&&pb.live&&moves>0) {
+    sessionSolverResults.set(solverResultLevelKey(cfg),{
+      signature:solverBoardSignature(cfg),start:pb.baseLayout,moves,bfs
+    });
+    updateSolutionStat();
+  }
   setStatus(solverSolvedStatus(moves),'ok');
   if(pb && pb.live && !pb.precompute) {
     pb.knownTotal=moves;
@@ -8585,9 +8949,11 @@ async function runSolver() {
         solverProgressEnd();
         if (res && res.moves && !solveAbort) {
           res.moves = simplifySolverMoves(layout, res.moves);
-          showVerifiedSolverRoute(records.length+res.moves.length);
-          await animatePlannedSlides(res.moves,records,true);
-          if (!solveAbort && isSolved()) solved = true;
+          if(solverValidatePath(layout,res.moves,cfg.layout,{})) {
+            showVerifiedSolverRoute(records.length+res.moves.length);
+            await animatePlannedSlides(res.moves,records,true);
+            if (!solveAbort && isSolved()) solved = true;
+          } else noteSolverStop('solveStoppedInvalidRoute');
         }
       }
     }
@@ -11021,6 +11387,7 @@ let printFrameHeightEdited=false;
 function defaultPrintFrameHeight(puzzle) {
   return Math.max(puzzle.n,puzzleRows(puzzle))>4 ? 10 : printSettingsDefaults.frameHeight;
 }
+let printModelLayout='assembled';
 let printJob=null, printModel=null, printViewer=null, printTimer=0, printPinHeightEdited=false;
 
 function printRect(x,y,w,h,r=0) {
@@ -11540,12 +11907,16 @@ function sharedPrintMounts(shapesById,limit,pitch) {
   }
   if(!result.size) return result;
 
-  // A shared socket can be found for only some orientations of a block.
-  // Extend its mount to all rotated copies, using the highest-ranked shared
-  // socket already selected for that body. The guide limit is rotation-safe.
-  const orientations=new Map(), mountsByBody=new Map();
+  // Copy mounts between blocks that already coincide under rotation.
+  const orientations=new Map(), mountsByBody=new Map(), rectangleFamilies=new Map();
   shapesById.forEach((shapes,id)=>{
-    if(shapes.length) orientations.set(id,canonicalPrintShapes(shapes,true));
+    if(!shapes.length)return;
+    const rotation=canonicalPrintShapes(shapes,true);
+    orientations.set(id,rotation);
+    if(shapes.length!==1||shapes[0].kind!=='rect')return;
+    const pose=canonicalPrintShapes(shapes);
+    if(!rectangleFamilies.has(pose.signature))rectangleFamilies.set(pose.signature,[]);
+    rectangleFamilies.get(pose.signature).push({id,pose,rotation:rotation.signature});
   });
   for(const [id,{x,y,half}] of result) {
     const {signature,forward}=orientations.get(id);
@@ -11557,7 +11928,55 @@ function sharedPrintMounts(shapesById,limit,pitch) {
     const [x,y]=backward(...mount.point);
     result.set(id,{x,y,half:mount.half});
   }
+
+  // A rectangle can use a mounting point on one of its own symmetry axes
+  // so its mirrored layouts still correspond to one part turned in plane.
+  for(const family of rectangleFamilies.values()) {
+    if(new Set(family.map(entry=>entry.rotation)).size<2)continue;
+    const source=family.find(entry=>result.has(entry.id));
+    if(!source)continue;
+    const mount=result.get(source.id),[body]=source.pose.shapes;
+    const [x,y]=source.pose.forward(mount.x,mount.y);
+    const candidates=[[body.x,y],[x,body.y]].map(([x,y])=>{
+      const room=Math.min(limit-Math.max(Math.abs(x),Math.abs(y)),printSquareRoom(body,x,y));
+      const half=Math.floor((Math.min(mount.half,room-.04)+1e-8)*100)/100;
+      return {x,y,half};
+    });
+    const best=candidates[0].half>=candidates[1].half?candidates[0]:candidates[1];
+    if(best.half<minHalf)continue;
+    for(const {id,pose} of family) {
+      const [x,y]=pose.backward(best.x,best.y);
+      result.set(id,{x,y,half:best.half});
+    }
+  }
   return result;
+}
+
+function placeMirroredJunctionPins(shapesById,limit,mounts) {
+  const families=new Map(), reserved=new Set();
+  for(const [id,shapes] of shapesById) {
+    if(shapes.length!==2||!printArmJunctions(shapes).length)continue;
+    const pose=canonicalPrintShapes(shapes);
+    const rotation=canonicalPrintShapes(shapes,true).signature;
+    if(!families.has(pose.signature))families.set(pose.signature,[]);
+    families.get(pose.signature).push({id,pose,rotation});
+  }
+  for(const family of families.values()) {
+    if(new Set(family.map(entry=>entry.rotation)).size<2)continue;
+    const shapes=family[0].pose.shapes;
+    // Use the area supported by both arms. Unifying sockets may otherwise
+    // move one pin to the free end of the horizontal arm.
+    const junctions=printArmJunctions(shapes).map(([l,b,r,t])=>
+      printRect((l+r)/2,(b+t)/2,(r-l)/2,(t-b)/2));
+    const mount=fitPrintPin(junctions,limit);
+    if(mount.half<2)continue;
+    for(const {id,pose} of family) {
+      const [x,y]=pose.backward(mount.x,mount.y);
+      mounts.set(id,{x,y,half:mount.half});
+      reserved.add(id);
+    }
+  }
+  return reserved;
 }
 
 function printChamferCorners(shape,width) {
@@ -11643,8 +12062,17 @@ function printInscription(text,font,size,spacing) {
   });
   const w=canvas.width,h=canvas.height;
   const rgba=ctx.getImageData(0,0,w,h).data, data=new Uint8Array(w*h);
-  for(let i=0;i<data.length;i++) data[i]=rgba[4*i+3];
-  return {w,h,unit,data,x:0,top:0};
+  let first=w,last=-1;
+  for(let i=0;i<data.length;i++) {
+    data[i]=rgba[4*i+3];
+    if(data[i]<128)continue;
+    const column=i%w;
+    first=Math.min(first,column);last=Math.max(last,column);
+  }
+  // The text mask's visible outline sits halfway between the samples.
+  const inkLeft=last<0?0:Math.max(0,first-.5)*unit;
+  const inkRight=last<0?w*unit:Math.min(w,last+.5)*unit;
+  return {w,h,unit,data,inkLeft,inkRight,x:0,top:0};
 }
 
 // Vectorize the half-alpha contour, preserving counterforms such as O and А.
@@ -11743,6 +12171,133 @@ function printRingFootprint(scale) {
   })};
 }
 
+function unifySimilarPrintSockets(mounts,limit,pitch,pinGap,chamfer) {
+  const groups=new Map();
+  for(const mount of mounts){
+    const key=[mount.x,mount.y,mount.half].map(v=>Math.round(v*1e6)).join(',');
+    if(!groups.has(key))groups.set(key,{x:mount.x,y:mount.y,half:mount.half,heel:mount.cut.heel,members:[]});
+    groups.get(key).members.push(mount);
+  }
+  const candidates=[...groups.values()];
+  const close=pitch*.05;
+  const comparable=mount=>[Math.abs(mount.x),Math.abs(mount.y)].sort((a,b)=>a-b);
+  function near(a,b,acrossOrientations=false){
+    const [ax,ay]=acrossOrientations?comparable(a):[a.x,a.y];
+    const [bx,by]=acrossOrientations?comparable(b):[b.x,b.y];
+    return Math.max(Math.abs(ax-bx),Math.abs(ay-by))+Math.abs(a.half-b.half)<=close;
+  }
+  function fits(mount,x,y,half){
+    return Math.max(Math.abs(x),Math.abs(y))+half<=limit+1e-8&&
+      mount.support.some(shape=>printSquareRoom(shape,x,y)>=half+.04-1e-8);
+  }
+  function applyMount(mount,target){
+    const {x,y,half,heel}=target;
+    mount.layer.shapes[0]=printChamferCorners(printRect(x,y,half,half),chamfer);
+    mount.cut.shapes[0]=printChamferCorners(printRect(x,y,half+pinGap,half+pinGap),chamfer);
+    mount.cut.heel=heel;
+    mount.final=target;
+  }
+
+  // Preserve mirrored rectangular blocks and mirrored arm junctions
+  // while making nearby sockets interoperable.
+  const mirrors=[];
+  const equal=(a,b)=>Math.abs(a-b)<1e-6;
+  for(let i=0;i<mounts.length;i++){
+    const a=mounts[i];
+    if(!a.body)continue;
+    for(let j=i+1;j<mounts.length;j++){
+      const b=mounts[j];
+      if(!b.body||a.bodyKey!==b.bodyKey||!equal(a.half,b.half))continue;
+      for(const axis of ['x','y']){
+        const other=axis==='x'?'y':'x';
+        const mirrored=a.body.length===b.body.length&&a.body.every(shape=>b.body.some(peer=>
+          equal(shape[axis],-peer[axis])&&equal(shape[other],peer[other])&&
+          equal(shape.w,peer.w)&&equal(shape.h,peer.h)));
+        if(!mirrored||!equal(a[axis],-b[axis])||!equal(a[other],b[other])||Math.abs(a[axis]-b[axis])<pitch*.1)continue;
+        mirrors.push({a,b,axis});
+        break;
+      }
+    }
+  }
+
+  const mirrorCounts=new Map(), anchors=new Set();
+  for(const {a,b} of mirrors)for(const mount of [a,b])
+    mirrorCounts.set(mount,(mirrorCounts.get(mount)||0)+1);
+  const pairs=mirrors.filter(({a,b})=>mirrorCounts.get(a)===1&&mirrorCounts.get(b)===1);
+  for(const {a,b,axis} of pairs){
+    const transverse=axis==='x'?'y':'x';
+    if(a.body.length===1&&equal(a[transverse],a.body[0][transverse])){
+      anchors.add(a);anchors.add(b);
+    }
+  }
+  for(const group of candidates)group.anchored=group.members.some(mount=>anchors.has(mount));
+
+  let merged;
+  do {
+    merged=false;
+    for(const source of candidates.slice().sort((a,b)=>a.members.length-b.members.length||a.half-b.half)){
+      if(!source.members.length||source.anchored)continue;
+      const target=candidates.filter(group=>group!==source&&group.members.length&&
+        (group.members.length>source.members.length ||
+          group.members.length===source.members.length&&(group.anchored||group.half>source.half+1e-8))&&
+        source.members.every(mount=>
+          // Allow a larger move only to join a matching block that already
+          // switched from a rotated or mirrored position.
+          (near(mount,group)||group.members.some(other=>other.bodyKey===mount.bodyKey&&near(mount,other,true)))&&
+          fits(mount,group.x,group.y,group.half)))
+        .sort((a,b)=>b.members.length-a.members.length||Math.hypot(a.x-source.x,a.y-source.y)-Math.hypot(b.x-source.x,b.y-source.y))[0];
+      if(!target)continue;
+      for(const mount of source.members)applyMount(mount,{x:target.x,y:target.y,half:target.half,heel:target.heel});
+      target.members.push(...source.members);
+      source.members=[];
+      merged=true;
+    }
+  }while(merged);
+
+  for(const {a,b,axis} of pairs){
+    if(anchors.has(a)){
+      const first=candidates.find(group=>group.members.includes(a));
+      const second=candidates.find(group=>group.members.includes(b));
+      const transverse=axis==='x'?'y':'x';
+      const diagonalBody=mount=>{
+        const body=mount.body?.length===1?mount.body[0]:null;
+        return body&&equal(body.w,body.h)&&equal(Math.abs(body.x),Math.abs(body.y))?body:null;
+      };
+      // A shared square block with a diagonal offset is interchangeable
+      // with its reflection when the shared pin stays on that diagonal.
+      const sharesDiagonalPair=first.members.some(mount=>{
+        const body=diagonalBody(mount);
+        return body&&body[axis]*a[axis]>0&&body[transverse]*a[transverse]>0&&
+          second.members.some(peer=>{
+            const mirrored=diagonalBody(peer);
+            return mirrored&&equal(body.w,mirrored.w)&&equal(body[axis],-mirrored[axis])&&
+              equal(body[transverse],mirrored[transverse]);
+          });
+      });
+      if(!sharesDiagonalPair)continue;
+      const coordinate=Math.sign(a[axis])*Math.abs(a[transverse]);
+      const aligned = [first,second].map((group,i)=>({
+        x:group.x,y:group.y,half:group.half,heel:group.heel,[axis]:i===0?coordinate:-coordinate
+      }));
+      if([first,second].every((group,i)=>group.members.every(mount=>
+        near(group,aligned[i])&&fits(mount,aligned[i].x,aligned[i].y,aligned[i].half)))){
+        [first,second].forEach((group,i)=>group.members.forEach(mount=>applyMount(mount,aligned[i])));
+      }
+      continue;
+    }
+    const source=a.final??b.final;
+    if(!source)continue;
+    const mate=a.final?b:a;
+    const target={...source,[axis]:-source[axis]};
+    if(fits(mate,target.x,target.y,target.half))applyMount(mate,target);
+    else {
+      for(const mount of [a,b])if(mount.final)applyMount(mount,{
+        x:mount.x,y:mount.y,half:mount.half,heel:mount.originalHeel
+      });
+    }
+  }
+}
+
 function printPlan(puzzle,state,settings) {
   const {pitch,frameHeight,frameThickness,frameRadius,blockHeight,gap,radius,chamfer,blockGap,pinGap,resolution}=settings;
   const contourPins=settings.pinShape==='contour';
@@ -11765,6 +12320,8 @@ function printPlan(puzzle,state,settings) {
     else sharedShapes.set(id,shapes);
   });
   const commonMounts=sharedPrintMounts(sharedShapes,socketLimit,pitch);
+  const junctionPins=contourPins?new Set():placeMirroredJunctionPins(sharedShapes,socketLimit,commonMounts);
+  const squareMounts=[];
   const mountWall=frameThickness+(fixed?pitch:0);
   let left=-pitch/2-mountWall, right=(cols-.5)*pitch+mountWall;
   let bottom=-pitch/2-mountWall, top=(rows-.5)*pitch+mountWall;
@@ -11787,7 +12344,7 @@ function printPlan(puzzle,state,settings) {
     const pinHeight=isFixed ? halfHeight-1 : tilePinHeight;
     const original=isFixed?printBlockShapes(tile,pitch):tileShapes.get(id);
     if(!original.length)return false;
-    const {shapes,forward,backward}=canonicalPrintShapes(original);
+    const {shapes,forward,backward,signature}=canonicalPrintShapes(original);
     const shared=commonMounts.get(id);
     const diagonal=isFixed && orientPins
       ? fitPrintDiagonalMount(tile,original,socketLimit,pinGap) : diagonalMounts.get(id);
@@ -11863,8 +12420,19 @@ function printPlan(puzzle,state,settings) {
     const maxMouth=Math.min(edge,(pinHeight-blockGap)/2);
     const mouth=contour ? contour.mouth(maxMouth) : maxMouth;
     const heel=footprint?0:Math.min(mouth,pinHalf/4,pinHeight/3);
-    baseCuts.push({shapes:[isFixed ? offsetPrintMount(socket,x,y) : socket],
-      bottom:baseTop+blockGap-pinHeight,top:baseTop+.5,entryZ:baseTop,entrySign:1,mouth,heel,flushSquare});
+    const cut={shapes:[isFixed ? offsetPrintMount(socket,x,y) : socket],
+      bottom:baseTop+blockGap-pinHeight,top:baseTop+.5,entryZ:baseTop,entrySign:1,mouth,heel,flushSquare};
+    baseCuts.push(cut);
+    if(!isFixed&&!tile.bond&&!contourPins&&!flushSquare&&!footprint&&!pads.length) {
+      const [x,y]=backward(px,py);
+      const atJunction=junctionPins.has(id);
+      const plainRect=original.length===1&&original[0].kind==='rect';
+      const support=atJunction?printArmJunctions(original).map(([l,b,r,t])=>
+        printRect((l+r)/2,(b+t)/2,(r-l)/2,(t-b)/2)):
+        (outline?[outline]:shapes).map(shape=>printShapeTransform(shape,backward));
+      squareMounts.push({x,y,half:pinHalf,bodyKey:signature,body:plainRect||atJunction?original:null,
+        originalHeel:heel,cut,layer:parts.at(-1).layers[0],support});
+    }
     return true;
   }
 
@@ -11884,7 +12452,8 @@ function printPlan(puzzle,state,settings) {
       const topCuts=[], topName='top-'+(id+1);
       upper(tile,x,y,topName,topCuts,false,id);
       for(const cut of topCuts) {
-        cut.shapes[0]=offsetPrintMount(cut.shapes[0],dx,dy);cuts.push(cut);
+        if(dx||dy)cut.shapes[0]=offsetPrintMount(cut.shapes[0],dx,dy);
+        cuts.push(cut);
       }
     }
     const grid=items.length>1?items.map(item=>({x:item.x-ox,y:item.y-oy})):null;
@@ -11895,6 +12464,8 @@ function printPlan(puzzle,state,settings) {
       grid,perimeter,pitch,radius}],
       cuts,false,[ox,oy,0]);
   }
+
+  unifySimilarPrintSockets(squareMounts,socketLimit,pitch,pinGap,Math.min(chamfer,.45));
 
   // Edge cutouts are supported by the surrounding ring. Interior cuts have
   // no connection to the ring without a bottom, so keep them separate.
@@ -11945,10 +12516,11 @@ function printPlan(puzzle,state,settings) {
   const textThickness=settings.textThickness??printTextDefaults.textThickness;
   if(frameText && ['raised','engraved','inlay'].includes(settings.textMode)) {
     const glyph=printInscription(frameText,settings.textFont,settings.textSize,settings.textSpacing);
-    const centerX=(cols-1)*pitch/2, halfWidth=glyph.w*glyph.unit/2;
+    const centerX=(left+right)/2;
+    const halfWidth=(glyph.inkRight-glyph.inkLeft)/2;
     left=Math.min(left,centerX-halfWidth-frameRadius-1);
     right=Math.max(right,centerX+halfWidth+frameRadius+1);
-    glyph.x=centerX-halfWidth;
+    glyph.x=centerX-(glyph.inkLeft+glyph.inkRight)/2;
     glyph.top=openingTop+textOffset+1.5+glyph.h*glyph.unit;
     top=Math.max(top,glyph.top+1.5+chamfer);
     const raised=settings.textMode==='raised';
@@ -12017,11 +12589,11 @@ function printPartCounts(parts) {
 
 // Compare tiles in the board's orientation. Rotate the entire block,
 // including its mount, as one piece so the pin stays registered to the body.
-function printPartGeometryKey(part,block=false) {
+function printPartGeometryKey(part,block=false,includePose=false) {
   const [left,bottom,,right,top]=part.bounds;
   const cx=(left+right)/2,cy=(bottom+top)/2;
   const round=(_,value)=>typeof value==='number'?Math.round(value*1e6)/1e6:value;
-  let best;
+  let best, bestTurn=0;
 
   for(let turn=0;turn<(block?4:1);turn++) {
     const rotate=(x,y)=>turn===0?[x,y]:turn===1?[-y,x]:turn===2?[-x,-y]:[y,-x];
@@ -12048,9 +12620,60 @@ function printPartGeometryKey(part,block=false) {
       ...cut,shapes:shapeKeys(shapes),holes:shapeKeys(holes)
     },round)).sort();
     const key=JSON.stringify([layerKeys,cutKeys]);
-    if(best===undefined||key<best)best=key;
+    if(best===undefined||key<best){best=key;bestTurn=turn;}
   }
-  return best;
+  return includePose ? {key:best,turn:bestTurn,x:cx,y:cy} : best;
+}
+
+function printMeshGroups(parts) {
+  const groups=[], byKey=new Map(), byPart=new Map();
+  for(const part of parts) {
+    if(part.mirrorHeight) {
+      // The unmarked top frame is reflected through the midplane of the base.
+      byPart.get('frame-lower').members.push({part,mirrorHeight:part.mirrorHeight});
+      continue;
+    }
+    const {bounds,step,layers,cuts,profile,relief,gridBounds,ringScale}=part;
+    // The asymmetric rail profile on base tiles must retain its orientation.
+    // Upper blocks have no rails and can share shapes across quarter turns.
+    const block=/^(frame-)?top-/.test(part.name)&&!profile&&!relief&&!gridBounds&&!ringScale;
+    const pose=block ? printPartGeometryKey(part,true,true) : null;
+    const key=pose ? JSON.stringify([pose.key,step,bounds[2],bounds[5]]) :
+      JSON.stringify({bounds,step,layers,cuts,profile,relief,gridBounds,ringScale});
+    let group=byKey.get(key);
+    if(!group){
+      group={part,pose,members:[]};
+      byKey.set(key,group);groups.push(group);
+    }
+    group.members.push({part,pose});
+    byPart.set(part.name,group);
+  }
+  return groups;
+}
+
+function assignPrintMesh(group,mesh) {
+  const transforms=new Map();
+  for(const {part,pose,mirrorHeight} of group.members) {
+    if(mirrorHeight) {part.mesh=mirrorPrintMesh(mesh,mirrorHeight);continue;}
+    const source=group.pose;
+    if(!pose){part.mesh=mesh;continue;}
+    const turn=(source.turn-pose.turn+4)%4;
+    if(!turn&&pose.x===source.x&&pose.y===source.y){part.mesh=mesh;continue;}
+    const key=[turn,pose.x,pose.y].join(',');
+    let rotated=transforms.get(key);
+    if(!rotated){
+      rotated=new Float64Array(mesh.length);
+      const cos=[1,0,-1,0][turn],sin=[0,1,0,-1][turn];
+      for(let i=0;i<mesh.length;i+=3){
+        const x=mesh[i]-source.x,y=mesh[i+1]-source.y;
+        rotated[i]=pose.x+cos*x-sin*y;
+        rotated[i+1]=pose.y+sin*x+cos*y;
+        rotated[i+2]=mesh[i+2];
+      }
+      transforms.set(key,rotated);
+    }
+    part.mesh=rotated;
+  }
 }
 
 function mirrorPrintMesh(mesh,height) {
@@ -13716,6 +14339,22 @@ function makeFifteenPrintStep(parts,title,bed) {
     planeLoops(w,decorateCap(w,part,topLoops,top),top,true);
   }
 
+  const styledItems=[], colorStyles=new Map();
+  function colorSolid(solid,part) {
+    const isFrame=part.name==='frame-lower'||part.name==='frame-upper';
+    const hex=isFrame?'#000000':/^#[\da-f]{6}$/i.test(part.color)?part.color.toLowerCase():'#b0bfd3';
+    if(!colorStyles.has(hex)) {
+      const channels=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
+      const color=add("COLOUR_RGB('',"+channels.map(real).join(',')+")");
+      const fill=add("FILL_AREA_STYLE('',("+add("FILL_AREA_STYLE_COLOUR('',"+color+")")+"))");
+      const areaStyle=add("SURFACE_STYLE_FILL_AREA("+fill+")");
+      const side=add("SURFACE_SIDE_STYLE('',("+areaStyle+"))");
+      const usage=add("SURFACE_STYLE_USAGE(.BOTH.,"+side+")");
+      colorStyles.set(hex,add("PRESENTATION_STYLE_ASSIGNMENT(("+usage+"))"));
+    }
+    styledItems.push(add("STYLED_ITEM('',("+colorStyles.get(hex)+"),"+solid+")"));
+    return solid;
+  }
   const solids=printScene(parts,bed).entries.flatMap(({part,sign,offset:[x,y,z]})=>{
     if(part.mountedOn) {
       const {bottom,top}=part.relief,loops=inscriptionLoops(part.relief,bottom);
@@ -13727,7 +14366,7 @@ function makeFifteenPrintStep(parts,title,bed) {
         const base=[loop,...holes],cap=base.map(edge=>atZ(edge,top));
         base.forEach((edge,j)=>walls(w,edge,cap[j]));
         planeLoops(w,base,bottom,false);planeLoops(w,cap,top,true);
-        return w.solid();
+        return colorSolid(w.solid(),part);
       });
     }
     if(part.ringScale) {
@@ -13746,12 +14385,12 @@ function makeFifteenPrintStep(parts,title,bed) {
         }
         add(entity);
       }
-      return '#'+rows.length;
+      return colorSolid('#'+rows.length,part);
     }
     const w=writer(part.name,[sign,sign,x,y,z],!part.profile);
     if(part.profile)railSolid(w,part);
     else upperSolids(w,part);
-    return w.solid();
+    return colorSolid(w.solid(),part);
   });
   const app=add("APPLICATION_CONTEXT('core data for automotive mechanical design processes')");
   add("APPLICATION_PROTOCOL_DEFINITION('international standard','automotive_design',2000,"+app+")");
@@ -13767,6 +14406,8 @@ function makeFifteenPrintStep(parts,title,bed) {
   const context=add("(GEOMETRIC_REPRESENTATION_CONTEXT(3) GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT(("+tol+")) GLOBAL_UNIT_ASSIGNED_CONTEXT("+tuple([mm,rad,sr])+") REPRESENTATION_CONTEXT('','3D'))");
   const representation=add("ADVANCED_BREP_SHAPE_REPRESENTATION('',"+tuple([axis([0,0,0],Z,X),...solids])+','+context+')');
   add('SHAPE_DEFINITION_REPRESENTATION('+shape+','+representation+')');
+  if(styledItems.length)
+    add("MECHANICAL_DESIGN_GEOMETRIC_PRESENTATION_REPRESENTATION('',"+tuple(styledItems)+','+context+')');
   add("PRODUCT_RELATED_PRODUCT_CATEGORY('part',$,("+product+"))");
   return 'ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION((\'Fifteen Pro analytic geometry\'),\'2;1\');\nFILE_NAME('+name(title)+','+name(new Date().toISOString())+
     ",('Fifteen Pro'),(''),'Fifteen Pro','Fifteen Pro','');\nFILE_SCHEMA(('AUTOMOTIVE_DESIGN'));\nENDSEC;\nDATA;\n"+
@@ -13850,6 +14491,11 @@ function printZip(files) {
   return new Blob([...chunks,...central,end],{type:'application/zip'});
 }
 
+function printPuzzleTitle(title) {
+  const name=String(title||'').trim();
+  return name.replace(/\s+v(?:er(?:sion)?\.?)?\s*\d+(?:\.\d+)*$/i,'')||name;
+}
+
 function puzzlePrintFileName(title,extension) {
   const safe=String(title||'').trim().replace(/[<>:"/\\|?*\x00-\x1f\x7f]/g,'_');
   const encoder=new TextEncoder();
@@ -13906,6 +14552,245 @@ function printScene(parts,bed) {
 // allocate the 3D grid or wait for STL triangulation.
 const flatPrintView={zoom:1,x:0,y:0,drag:null};
 
+function flatPrintShapePath(context,shape,section=null) {
+  context.beginPath();
+  if(shape.kind==='circle') context.arc(shape.x,shape.y,shape.r,0,Math.PI*2);
+  else if(shape.kind==='rect') {
+    const shift=section?(section[1]+section[0])/2:0,delta=section?(section[1]-section[0])/2:0;
+    const w=shape.w+delta,h=shape.h+delta;
+    const x=shape.x+shift-w,y=shape.y-shift-h,r=Math.min(shape.r,w,h);
+    if(r>0&&context.roundRect)context.roundRect(x,y,2*w,2*h,r);
+    else context.rect(x,y,2*w,2*h);
+  } else {
+    shape.points.forEach(([x,y],i)=>i?context.lineTo(x,y):context.moveTo(x,y));
+    context.closePath();
+  }
+}
+
+function printInstructionBoard(puzzle,state,pitch,wall,radius) {
+  const cols=puzzle.n, rows=puzzleRows(puzzle), half=pitch/2;
+  const fixed=Array.isArray(puzzle.frameTiles), rim=wall+(fixed?pitch:0);
+  const frame=printRect((cols-1)*half,(rows-1)*half,cols*half+rim,rows*half+rim,radius);
+  const tiles=new Map(), blocks=[], emptyCells=[], bounds=[printShapeBounds(frame)];
+  function addBlock(tile,x,y) {
+    const shapes=printBlockShapes(tile,pitch);
+    if(!shapes.length)return;
+    const screw=tile.screw?screwVisualSpec(tile):null;
+    const unit=UPK*pitch/100;
+    const symbol=screw?{x:(screw.left+screw.size/2-50)*unit,
+      y:-(screw.top+screw.size/2-50)*unit,r:screw.size*unit/2}:null;
+    blocks.push({x,y,tile,shapes,symbol});
+    for(const shape of symbol?[...shapes,{kind:'circle',...symbol}]:shapes) {
+      const [l,b,r,t]=printShapeBounds(shape);
+      bounds.push([x+l,y+b,x+r,y+t]);
+    }
+  }
+  state.forEach((id,i)=>{
+    const x=(i%cols)*pitch,y=(rows-1-Math.floor(i/cols))*pitch;
+    if(id===-1)emptyCells.push([x,y]);
+    const tile=puzzle.tiles[id];
+    if(!tile)return;
+    const key=tile.bond?'bond-'+tile.bond:i;
+    if(!tiles.has(key))tiles.set(key,[]);
+    tiles.get(key).push({x,y,tile});
+    addBlock(tile,x,y);
+  });
+  if(fixed) puzzle.frameTiles.forEach((tile,i)=>{
+    if(tile&&isFrameIndex(i,cols,rows))
+      addBlock(tile,(i%(cols+2)-1)*pitch,(rows-Math.floor(i/(cols+2)))*pitch);
+  });
+  const opening=state.flatMap((id,i)=>id===-2?[]:
+    [{x:(i%cols)*pitch,y:(rows-1-Math.floor(i/cols))*pitch}]);
+  return {frame,opening,tiles,blocks,emptyCells,bounds:printBounds(bounds)};
+}
+
+function tracePrintContours(ctx,contours) {
+  ctx.beginPath();
+  for(const points of contours) {
+    points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+    ctx.closePath();
+  }
+}
+
+function drawInstructionBoard(ctx,board,pitch,radius) {
+  const half=pitch/2;
+  const markerFrame=tile=>tile.frame==='circle'||tile.frame==='square';
+  ctx.lineJoin='round';
+  flatPrintShapePath(ctx,board.frame);
+  ctx.fillStyle='#b8b8b8';ctx.fill();
+  ctx.strokeStyle='#737373';ctx.lineWidth=pitch*.024;ctx.stroke();
+  if(board.opening.length) {
+    tracePrintContours(ctx,printGridOutline(board.opening,pitch));
+    ctx.fillStyle='#fff';ctx.fill('evenodd');ctx.stroke();
+  }
+  const outlines=[];
+  for(const cells of board.tiles.values()) {
+    const outline=printRoundedGrid(printGridOutline(cells,pitch),radius);
+    outlines.push(outline);
+    tracePrintContours(ctx,outline);
+    ctx.save();ctx.clip('evenodd');
+    for(const {x,y,tile} of cells) {
+      ctx.fillStyle=markerFrame(tile)?'#fff':tile.color;
+      ctx.fillRect(x-half,y-half,pitch,pitch);
+    }
+    ctx.restore();
+  }
+  ctx.strokeStyle='#000';ctx.lineWidth=pitch*.034;
+  for(const outline of outlines) {
+    tracePrintContours(ctx,outline);ctx.stroke();
+  }
+  for(const cells of board.tiles.values()) for(const {x,y,tile} of cells) {
+    if(!markerFrame(tile))continue;
+    const r=pitch*.32;
+    flatPrintShapePath(ctx,tile.frame==='circle'?{kind:'circle',x,y,r}:printRect(x,y,r,r,r*.4));
+    ctx.fillStyle=tile.color;ctx.fill();
+    ctx.strokeStyle='#000';ctx.lineWidth=pitch*.022;ctx.stroke();
+  }
+  if(board.emptyCells.length) {
+    const ring=printRingFootprint(.92*pitch/20);
+    ctx.strokeStyle='#666';ctx.lineWidth=pitch*.024;
+    for(const [x,y] of board.emptyCells) {
+      ctx.save();ctx.translate(x,y);ctx.rotate(-Math.PI/4);
+      flatPrintShapePath(ctx,ring);ctx.stroke();ctx.restore();
+    }
+  }
+  for(const {x,y,tile,shapes,symbol} of board.blocks) {
+    ctx.save();ctx.translate(x,y);
+    ctx.lineWidth=pitch*.05;ctx.strokeStyle='#666';
+    for(const shape of shapes) {
+      flatPrintShapePath(ctx,shape);ctx.stroke();
+    }
+    ctx.fillStyle=tile.upColor;
+    for(const shape of shapes) {
+      flatPrintShapePath(ctx,shape);ctx.fill();
+    }
+    if(symbol) {
+      const {x,y,r}=symbol, arm=r*.48;
+      ctx.beginPath();ctx.arc(x,y,r*.84,0,Math.PI*2);
+      ctx.moveTo(x-arm,y-arm);ctx.lineTo(x+arm,y+arm);
+      ctx.moveTo(x-arm,y+arm);ctx.lineTo(x+arm,y-arm);
+      ctx.strokeStyle='#555';ctx.lineWidth=pitch*.024;ctx.stroke();
+    }
+    ctx.restore();
+  }
+  ctx.save();ctx.scale(1,-1);
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  for(const cells of board.tiles.values()) for(const {x,y,tile} of cells) {
+    if(!tile.marker)continue;
+    ctx.font='900 '+pitch*markFont(tile)+'px system-ui, sans-serif';
+    if(tile.markerColor==='white') {
+      ctx.strokeStyle='#000';ctx.lineWidth=pitch*.034;ctx.strokeText(tile.marker,x,-y);
+    }
+    ctx.fillStyle=tile.markerColor==='white'?'#fff':'#000';
+    ctx.fillText(tile.marker,x,-y);
+  }
+  ctx.restore();
+}
+
+function drawPrintInstruction(canvas,puzzle) {
+  const ctx=canvas.getContext('2d'), {width,height}=canvas, fields=printForm.elements;
+  const number=(key,defaults)=>fields[key].validity.valid?Number(fields[key].value):defaults[key];
+  const pitch=number('pitch',printSettingsDefaults);
+  const radius=number('radius',printSettingsDefaults);
+  const wall=number('frameThickness',printSettingsDefaults);
+  const frameRadius=number('frameRadius',printSettingsDefaults);
+  const solution=sessionSolverResult(puzzle);
+  const boards=[printInstructionBoard(puzzle,puzzle.layout,pitch,wall,frameRadius)];
+  if(hasTargetLayout(puzzle))boards.push(printInstructionBoard(puzzle,puzzle.targetLayout,pitch,wall,frameRadius));
+  const paired=boards.length===2, [l,b,r,t]=printBounds(boards.map(board=>board.bounds));
+  const boardWidth=r-l, boardHeight=t-b, gap=pitch*.65;
+  const inscription=fields.frameText.value.trim().toUpperCase();
+  const title=inscription?printInscriptionContours(printInscription(inscription,
+    fields.textFont.value||printTextDefaults.textFont,
+    number('textSize',printTextDefaults),number('textSpacing',printTextDefaults))):[];
+  const [tl,tb,tright,tt]=printBounds(title.map(points=>printShapeBounds({kind:'polygon',points})));
+  const above=title.length?tt-tb+pitch*.45:0;
+  const labelsHeight=paired?pitch*.6:0;
+  const taskHeight=solution?pitch*.72:0;
+  const below=labelsHeight+taskHeight;
+  const totalWidth=boards.length*boardWidth+(paired?gap:0);
+  const scale=Math.min(width*.92/totalWidth,height*.90/(above+boardHeight+below));
+  const top=(height-(above+boardHeight+below)*scale)/2;
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);
+  if(title.length) {
+    const titleScale=Math.min(scale,width*.92/(tright-tl));
+    ctx.save();ctx.translate(width/2-(tl+tright)*titleScale/2,top+tt*titleScale);
+    ctx.scale(titleScale,-titleScale);
+    tracePrintContours(ctx,title);ctx.fillStyle='#111';ctx.fill('evenodd');ctx.restore();
+  }
+  boards.forEach((board,i)=>{
+    const left=(width-totalWidth*scale)/2+i*(boardWidth+gap)*scale;
+    ctx.save();ctx.translate(left-l*scale,top+(above+t)*scale);
+    ctx.scale(scale,-scale);drawInstructionBoard(ctx,board,pitch,radius);ctx.restore();
+    if(paired) {
+      ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.font='700 '+pitch*.36*scale+'px system-ui, sans-serif';
+      ctx.fillStyle='#111';
+      ctx.fillText(tr(i?'printFinish':'printStart'),left+((puzzle.n-1)*pitch/2-l)*scale,
+        top+(above+boardHeight+labelsHeight*.63)*scale);
+    }
+  });
+  if(solution) {
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.font='700 '+pitch*.36*scale+'px system-ui, sans-serif';
+    ctx.fillStyle='#111';
+    const moves=solution.moves;
+    const sameStart=puzzle.layout.every((id,i)=>{
+      const solvedId=solution.start[i];
+      return id===solvedId || (id>=0&&solvedId>=0&&
+        solverTileIdentity(puzzle.tiles[id])===solverTileIdentity(puzzle.tiles[solvedId]));
+    });
+    const task=sameStart?(solution.bfs?'printShortestTask':'printBoundedTask'):'printOtherStartResult';
+    let unitKey=moves===1?'printOneMove':'printManyMoves';
+    if(UI_LANG==='ru') {
+      const digit=moves%10, lastTwo=moves%100;
+      unitKey='printManyMoves';
+      if(digit===1&&lastTwo!==11)unitKey=sameStart?'printOneMoveCount':'printOneMove';
+      if(sameStart&&digit>=2&&digit<=4&&(lastTwo<12||lastTwo>14))unitKey='printOneMove';
+    }
+    const unit=tr(unitKey);
+    ctx.fillText(tr(task,{moves,unit}),
+      width/2,top+(above+boardHeight+labelsHeight+taskHeight*.64)*scale,width*.92);
+  }
+}
+
+function renderPaperInstruction() {
+  const canvas=document.createElement('canvas');
+  canvas.width=2340;canvas.height=1300;
+  drawPrintInstruction(canvas,cfg);
+  return canvas;
+}
+
+function downloadPrintInstruction() {
+  const name=puzzlePrintFileName(cfg.name,'png');
+  renderPaperInstruction().toBlob(blob=>{
+    if(blob)printSave(blob,name);
+    else $('printStatus').textContent=tr('printFailed');
+  },'image/png');
+}
+
+function printPaperInstruction() {
+  const canvas=renderPaperInstruction();
+  const frame=document.createElement('iframe');
+  frame.title=tr('printInstruction');
+  frame.setAttribute('aria-hidden','true');
+  frame.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;border:0;pointer-events:none';
+  document.body.appendChild(frame);
+  const doc=frame.contentDocument, view=frame.contentWindow;
+  doc.title=printPuzzleTitle(cfg.name)||tr('defaultPuzzle');
+  const style=doc.createElement('style');
+  style.textContent='@page{size:A4 landscape;margin:10mm}body{margin:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}img{display:block;width:100%;height:auto}';
+  doc.head.appendChild(style);
+  const img=doc.createElement('img');
+  img.onload=()=>{
+    view.addEventListener('afterprint',()=>frame.remove(),{once:true});
+    view.focus();view.print();
+  };
+  img.onerror=()=>frame.remove();
+  doc.body.appendChild(img);
+  img.src=canvas.toDataURL('image/png');
+}
+
 function drawFlatPrint(scene) {
   const canvas=$('printFlat'), ctx=canvas.getContext('2d');
   const surface=document.createElement('canvas');
@@ -13915,26 +14800,22 @@ function drawFlatPrint(scene) {
   const scale=Math.min((canvas.width-30)/(right-left),(canvas.height-30)/(top-bottom))*flatPrintView.zoom;
   const cx=(left+right)/2,cy=(bottom+top)/2;
   function paint(shape,section=null) {
-    face.beginPath();
-    if(shape.kind==='circle') face.arc(shape.x,shape.y,shape.r,0,Math.PI*2);
-    else if(shape.kind==='rect') {
-      const shift=section?(section[1]+section[0])/2:0,delta=section?(section[1]-section[0])/2:0;
-      const w=shape.w+delta,h=shape.h+delta;
-      const x=shape.x+shift-w,y=shape.y-shift-h,r=Math.min(shape.r,w,h);
-      if(r>0&&face.roundRect)face.roundRect(x,y,2*w,2*h,r);
-      else face.rect(x,y,2*w,2*h);
-    } else {
-      shape.points.forEach(([x,y],i)=>i?face.lineTo(x,y):face.moveTo(x,y));
-      face.closePath();
-    }
+    flatPrintShapePath(face,shape,section);
     face.fill();
   }
+  function position(context,sign,x,y){
+    context.translate(canvas.width/2+flatPrintView.x+(x-cx)*scale,canvas.height/2+flatPrintView.y-(y-cy)*scale);
+    context.scale(sign*scale,-scale);
+  }
+  const hideBlocks=$('printHideBlocks').checked;
+  const showPins=!hideBlocks&&$('printShowPins').checked;
+  const isBlock=part=>/^(frame-)?top-/.test(part.name);
   ctx.fillStyle='#202a37';ctx.fillRect(0,0,canvas.width,canvas.height);
   for(const {part,sign,offset:[x,y]} of scene.entries.slice().sort((a,b)=>a.height-b.height)){
+    if(hideBlocks&&isBlock(part))continue;
     face.clearRect(0,0,surface.width,surface.height);
     face.save();
-    face.translate(canvas.width/2+flatPrintView.x+(x-cx)*scale,canvas.height/2+flatPrintView.y-(y-cy)*scale);
-    face.scale(sign*scale,-scale);
+    position(face,sign,x,y);
     const layers=part.layers.slice().sort((a,b)=>sign*((a.top+a.bottom)-(b.top+b.bottom)));
     const z=sign>0?part.bounds[5]:part.bounds[2];
     for(const layer of layers){
@@ -13989,6 +14870,19 @@ function drawFlatPrint(scene) {
     }
     face.restore();ctx.drawImage(surface,0,0);
   }
+  if(showPins)for(const {part,sign,offset:[x,y]} of scene.entries){
+    if(!isBlock(part))continue;
+    ctx.save();
+    position(ctx,sign,x,y);
+    ctx.strokeStyle='#234d73';
+    ctx.lineWidth=1/scale;
+    ctx.setLineDash([3/scale,2/scale]);
+    for(const shape of part.layers[0].shapes){
+      flatPrintShapePath(ctx,shape);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
 }
 
 function createFifteenPrintViewer(canvas) {
@@ -14040,7 +14934,7 @@ function createFifteenPrintViewer(canvas) {
     gl.uniform2f(u.pan,2*panX/canvas.clientWidth,-2*panY/canvas.clientHeight);
     gl.enableVertexAttribArray(position);gl.enableVertexAttribArray(normal);
     for(const {part,offset,sign} of scene.entries) {
-      if(!buffers.has(part)) {
+      if(!buffers.has(part.mesh)) {
         const packed=new Float32Array(part.mesh.length*2);
         for(let i=0;i<part.mesh.length;i+=9) {
           const n=printNormal(part.mesh,i);
@@ -14048,9 +14942,9 @@ function createFifteenPrintViewer(canvas) {
         }
         const buffer=gl.createBuffer();
         gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,packed,gl.STATIC_DRAW);
-        buffers.set(part,buffer);
+        buffers.set(part.mesh,buffer);
       }
-      gl.bindBuffer(gl.ARRAY_BUFFER,buffers.get(part));
+      gl.bindBuffer(gl.ARRAY_BUFFER,buffers.get(part.mesh));
       gl.vertexAttribPointer(position,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(normal,3,gl.FLOAT,false,24,12);
       const c=/^#[\da-f]{6}$/i.test(part.color) ? parseInt(part.color.slice(1),16):0xb0bfd3;
       gl.uniform3f(u.color,(c>>16)/255,((c>>8)&255)/255,(c&255)/255);
@@ -14116,10 +15010,10 @@ function setPrintExports(disabled) {
 }
 
 function updatePrintPreview() {
-  if (!printModel)return;
-  const scene=printScene(printModel.parts,$('printLayout').value==='bed');
-  drawFlatPrint(scene);
-  if(printViewer&&!$('print3D').hidden)printViewer.show(scene);
+  syncPrintFlatControls();
+  redrawFlatPrint();
+  if(printModel&&printViewer&&!$('print3D').hidden)
+    printViewer.show(printScene(printModel.parts,printModelLayout==='bed'));
   fitPrintDialog();
 }
 
@@ -14139,6 +15033,8 @@ function rebuildPrint() {
   cancelPrintBuild();
   if(printViewer) printViewer.clear();
   printModel=null;
+  $('printSummary').textContent='';
+  $('printStatus').textContent='';
   $('print3D').hidden=true;$('printHelp').hidden=true;
   setPrintExports(true);
   if (!printDialog.open) return;
@@ -14169,12 +15065,13 @@ function rebuildPrint() {
     : settings.frameRadius>0 && cornerInset>=wall ? 'printFrameRadiusInvalid' : '';
   if(error) {
     $('printStatus').textContent=tr(error);
+    updatePrintPreview();
     return;
   }
   printModel=printPlan(cfg,layout,settings);
   if(!printTextOffsetEdited) fields.textOffset.value=printModel.textOffset;
   setPrintExports(false);
-  $('printStatus').textContent=tr('printReady',printModel.counts);
+  $('printSummary').textContent=tr('printReady',printModel.counts);
   updatePrintPreview();
 }
 
@@ -14191,7 +15088,7 @@ function buildPrintPreview3D() {
     if(!printViewer) printViewer=createFifteenPrintViewer($('print3D'));
     if(!printViewer) throw new Error('WebGL');
     $('print3D').hidden=false;$('printHelp').hidden=false;
-    printViewer.show(printScene(printModel.parts,$('printLayout').value==='bed'));
+    printViewer.show(printScene(printModel.parts,printModelLayout==='bed'));
     fitPrintDialog();
   } catch(error) {
     $('printStatus').textContent=tr('printNoWebGL');
@@ -14205,21 +15102,26 @@ function buildPrintMeshes(done) {
   const tooLarge=model.parts.some(({bounds:b,step})=>
     ((b[3]-b[0])*(b[4]-b[1])+(b[5]-b[2])*(b[3]-b[0]+b[4]-b[1]))/step**2>1300000);
   if(tooLarge){$('printStatus').textContent=tr('printTooFine');return;}
+  const groups=printMeshGroups(model.parts);
+  const pending=groups.filter(group=>!group.members.every(({part})=>part.mesh));
+  const finishedGroups=new Set();
+  let completed=model.parts.length-pending.reduce((n,group)=>n+group.members.length,0);
   setPrintExports(true);
   const job={worker:null};
   printJob=job;
   function progress(i,mesh) {
     if (printJob!==job) return;
     if(!mesh.length) {fail();return;}
-    model.parts[i].mesh=mesh;
-    const completed=i+1, next=model.parts[completed];
-    if (next?.mirrorHeight) {progress(completed,mirrorPrintMesh(mesh,next.mirrorHeight));return;}
+    const group=pending[i];
+    assignPrintMesh(group,mesh);
+    finishedGroups.add(i);
+    completed+=group.members.length;
     $('printStatus').textContent=tr('printBuilding',{current:completed,total:model.parts.length});
     if(completed===model.parts.length) {
       if(job.worker) job.worker.terminate();
       printJob=null;
       setPrintExports(false);
-      $('printStatus').textContent=tr('printReady',model.counts);
+      $('printStatus').textContent='';
       try{done();}catch(error){console.error(error);$('printStatus').textContent=tr('printFailed');}
     }
   }
@@ -14232,13 +15134,15 @@ function buildPrintMeshes(done) {
     let i=0;
     function next() {
       if (printJob!==job) return;
-      try {progress(i,buildPrintMesh(model.parts[i]));}
+      while(i<pending.length&&finishedGroups.has(i))i++;
+      if(i>=pending.length)return;
+      try {progress(i,buildPrintMesh(pending[i].part));}
       catch(error) {console.error(error);fail();return;}
-      if(++i<model.parts.length && printJob===job) setTimeout(next,0);
+      if(++i<pending.length && printJob===job) setTimeout(next,0);
     }
     setTimeout(next,0);
   }
-  $('printStatus').textContent=tr('printBuilding',{current:0,total:model.parts.length});
+  $('printStatus').textContent=tr('printBuilding',{current:completed,total:model.parts.length});
   const workerCode=printRailSection.toString()+'\n'+printOffsetPolygon.toString()+'\n'+printSocketBevel.toString()+'\n'+printSocketSection.toString()+'\n'+simplifyPrintSurface.toString()+ '\n' + buildPrintMesh.toString()+`
     self.onmessage=function(event){
       event.data.forEach(function(part,i){
@@ -14254,7 +15158,7 @@ function buildPrintMeshes(done) {
       if (printJob!==job) return;
       job.worker.terminate();job.worker=null;fallback();
     };
-    job.worker.postMessage(model.parts.filter(part=>!part.mirrorHeight));
+    job.worker.postMessage(pending.map(group=>group.part));
   } catch(error) {
     if(job.worker) job.worker.terminate();
     job.worker=null;fallback();
@@ -14265,7 +15169,7 @@ $('printBtn').addEventListener('click',()=>{
   if(mode!=='edit' || printDialog.open) return;
   if(!printFrameHeightEdited) printForm.elements.frameHeight.value=defaultPrintFrameHeight(cfg);
   if(printTextPuzzle!==cfg.name) {
-    printForm.elements.frameText.value=(cfg.name||'').toUpperCase();
+    printForm.elements.frameText.value=printPuzzleTitle(cfg.name).toUpperCase();
     printTextPuzzle=cfg.name;
     printTextOffsetEdited=false;
     printForm.elements.textOffset.value=printTextDefaults.textOffset;
@@ -14295,22 +15199,34 @@ printForm.addEventListener('input',event=>{
 window.addEventListener('resize',fitPrintDialog);
 $('showPrint3D').addEventListener('click',()=>buildPrintMeshes(buildPrintPreview3D));
 $('downloadPrintStl').addEventListener('click',()=>{
-  const bed=$('printLayout').value==='bed';
+  const bed=printModelLayout==='bed';
   const name=puzzlePrintFileName(cfg.name,'stl');
   buildPrintMeshes(()=>printSave(printCombinedStl(printModel.parts,bed),name));
 });
 const flatPrintCanvas=$('printFlat');
 flatPrintCanvas.style.touchAction='none';
 flatPrintCanvas.style.cursor='grab';
+function showingPrintInstruction() {
+  return $('printLayout').value==='instruction';
+}
+function syncPrintFlatControls() {
+  const instruction=showingPrintInstruction();
+  $('printPaper').hidden=$('printDownloadInstruction').hidden=!instruction;
+  $('printHideBlocks').disabled=instruction;
+  $('printShowPins').disabled=instruction||$('printHideBlocks').checked;
+  flatPrintCanvas.style.cursor=instruction?'default':'grab';
+}
 function resetFlatPrintView() {
   Object.assign(flatPrintView,{zoom:1,x:0,y:0,drag:null});
-  flatPrintCanvas.style.cursor='grab';
+  syncPrintFlatControls();
 }
 function redrawFlatPrint() {
-  if(printModel) drawFlatPrint(printScene(printModel.parts,$('printLayout').value==='bed'));
+  if(showingPrintInstruction())drawPrintInstruction(flatPrintCanvas,cfg);
+  else if(printModel)drawFlatPrint(printScene(printModel.parts,printModelLayout==='bed'));
+  else flatPrintCanvas.getContext('2d').clearRect(0,0,flatPrintCanvas.width,flatPrintCanvas.height);
 }
 flatPrintCanvas.addEventListener('wheel',event=>{
-  if(!printModel)return;
+  if(!printModel||showingPrintInstruction())return;
   event.preventDefault();
   const rect=flatPrintCanvas.getBoundingClientRect();
   const x=(event.clientX-rect.left)*flatPrintCanvas.width/rect.width-flatPrintCanvas.width/2;
@@ -14324,7 +15240,7 @@ flatPrintCanvas.addEventListener('wheel',event=>{
   redrawFlatPrint();
 },{passive:false});
 flatPrintCanvas.addEventListener('pointerdown',event=>{
-  if(event.button!==0||flatPrintView.drag||!printModel) return;
+  if(event.button!==0||flatPrintView.drag||!printModel||showingPrintInstruction()) return;
   flatPrintView.drag={id:event.pointerId,x:event.clientX,y:event.clientY};
   flatPrintCanvas.setPointerCapture(event.pointerId);
   flatPrintCanvas.style.cursor='grabbing';
@@ -14341,17 +15257,27 @@ flatPrintCanvas.addEventListener('pointermove',event=>{
 });
 flatPrintCanvas.addEventListener('lostpointercapture',()=>{
   flatPrintView.drag=null;
-  flatPrintCanvas.style.cursor='grab';
+  syncPrintFlatControls();
 });
 flatPrintCanvas.addEventListener('dblclick',()=>{resetFlatPrintView();redrawFlatPrint();});
-$('printLayout').addEventListener('change',()=>{resetFlatPrintView();updatePrintPreview();});
+$('printLayout').addEventListener('change',event=>{
+  if(!showingPrintInstruction())printModelLayout=event.target.value;
+  resetFlatPrintView();updatePrintPreview();
+});
+$('printDownloadInstruction').addEventListener('click',downloadPrintInstruction);
+$('printPaper').addEventListener('click',printPaperInstruction);
+$('printHideBlocks').addEventListener('change',()=>{
+  $('printShowPins').disabled=$('printHideBlocks').checked;
+  redrawFlatPrint();
+});
+$('printShowPins').addEventListener('change',redrawFlatPrint);
 $('printReset').addEventListener('click',()=>{
   printPinHeightEdited=false;
   printFrameHeightEdited=false;
   printTextOffsetEdited=false;
   const defaults={...printSettingsDefaults,...printTextDefaults,frameHeight:defaultPrintFrameHeight(cfg)};
   for(const [key,value] of Object.entries(defaults)) printForm.elements[key].value=value;
-  printForm.elements.frameText.value=(cfg.name||'').toUpperCase();
+  printForm.elements.frameText.value=printPuzzleTitle(cfg.name).toUpperCase();
   printForm.elements.printRing.checked=printForm.elements.printRing.defaultChecked;
   printForm.elements.pinShape.selectedIndex=0;
   printForm.elements.trimPins.checked=false;
@@ -14375,7 +15301,7 @@ $('downloadPrintKit').addEventListener('click',()=>buildPrintMeshes(()=>{
 $('downloadPrintStep').addEventListener('click',()=>{
   if(!printModel)return;
   try {
-    const step=makeFifteenPrintStep(printModel.parts,cfg.name,$('printLayout').value==='bed');
+    const step=makeFifteenPrintStep(printModel.parts,printPuzzleTitle(cfg.name),printModelLayout==='bed');
     printSave(new Blob([step],{type:'model/step'}),puzzlePrintFileName(cfg.name,'step'));
   } catch(error) {
     if(error.message==='step-geometry') $('printStatus').textContent=tr('printStepLimited');
@@ -14594,7 +15520,7 @@ function snapshotTile(t) {
     body: t.body, cr: t.cr, sq: t.sq, star: t.star, starTilt: !!t.starTilt, bodyShiftDir:t.bodyShiftDir, bodyShift:t.bodyShift||0, screw:!!t.screw, screwCr:t.screwCr||0.30, screwDir:t.screwDir==null?-1:t.screwDir, screwShift:t.screwShift||0, arrow:!!t.arrow, arrowSides:(t.arrowSides||[1,0,0,0]).slice(), arrowLength:t.arrowLength,arrowShift:t.arrowShift,arrowThick:t.arrowThick,arrowHead:t.arrowHead,arrowSharpness:arrowSharpnessOf(t),
     thick: t.thick, ch: t.ch.slice(), cut: t.cut,
     bars: t.bars, bl: t.bl, barShift: t.barShift || 0, barWidth: t.barWidth, barRound:!!t.barRound,
-    bars2: t.bars2, bl2: t.bl2, bar2Shift: t.bar2Shift || 0, bar2Round:!!t.bar2Round,
+    bars2: t.bars2, bl2: t.bl2, bar2Shift: t.bar2Shift || 0, bar2Inset: bar2InsetOf(t), bar2Round:!!t.bar2Round,
     sides: t.sides.slice(), sides2: t.sides2.slice(),
     frame: t.frame || 'none', markerColor: t.markerColor === 'white' ? 'white' : 'black',
     hooks: t.hooks ? t.hooks.slice() : [0,0,0,0,0,0,0,0],
@@ -14602,8 +15528,33 @@ function snapshotTile(t) {
     extraMods: extraModsCopy(t)
   };
 }
+function preserveMatchingBlockOrientation(tile, source) {
+  function blockTypes(block) {
+    return [block.body,!!block.screw,!!block.arrow,!!block.bars,!!block.bars2,
+      !!block.hookEnabled||!!block.hooks?.some(Boolean),
+      ...EXTRA_MOD_TYPES.map(kind=>extraModCount(block,kind))].join('|');
+  }
+  if(!tile.upper || blockTypes(tile)!==blockTypes(source))return source;
+
+  const extraMods={};
+  const directions={bars:'sides',bars2:'sides2',hook:'hooks',arrow:'arrowSides'};
+  for(const kind of EXTRA_MOD_TYPES) {
+    const field=directions[kind];
+    extraMods[kind]=(source.extraMods?.[kind]||[]).map((mod,i)=>{
+      const target=tile.extraMods[kind][i];
+      const result={...mod,[field]:target[field]};
+      if(kind==='hook')result.hookOut=target.hookOut;
+      return result;
+    });
+  }
+  return {...source,upColor:tile.upColor,starTilt:tile.starTilt,
+    bodyShiftDir:tile.bodyShiftDir,screwDir:tile.screwDir,arrowSides:tile.arrowSides,
+    ch:tile.ch,sides:tile.sides,sides2:tile.sides2,hooks:tile.hooks,hookOut:tile.hookOut,
+    extraMods};
+}
 function restoreTile(t, snap) {
   if (!snap) return;
+  snap=preserveMatchingBlockOrientation(t,snap);
   t.color = snap.color;
   t.upColor = snap.upColor;
   t.body = snap.body;
@@ -14626,6 +15577,7 @@ function restoreTile(t, snap) {
   t.bars2 = snap.bars2;
   t.bl2 = snap.bl2;
   t.bar2Shift = snap.bar2Shift || 0;
+  t.bar2Inset = bar2InsetOf(snap);
   t.sides = snap.sides.slice();
   t.sides2 = snap.sides2.slice();
   t.frame = snap.frame || 'none';
@@ -14911,6 +15863,7 @@ bindRange('barWidthRange', 'barWidth', 100);
 });
 bindRange('bl2Range', 'bl2', 100);
 bindRange('bar2ShiftRange', 'bar2Shift', 100);
+bindRange('bar2InsetRange', 'bar2Inset', 100);
 bindRange('hookWidthRange', 'hookWidth', 100);
 bindRange('hookLengthRange', 'hookLength', 100);
 bindRange('hookThickRange', 'hookThick', 100);
@@ -14953,7 +15906,13 @@ function handleEditorDelete(e) {
 }
 
 document.addEventListener('keydown', function (e) {
-  if ($('analyzerDialog').open || printDialog.open) return;
+  if ($('analyzerDialog').open || printDialog.open || galleryDialog.open) return;
+  if (e.key==='F2' && mode==='play' &&
+      ['askPop','confirmPop','dlg'].every(id=>$(id).classList.contains('hidden'))) {
+    e.preventDefault();
+    openGallery();
+    return;
+  }
   if (e.key === 'Escape') {
     if (e.defaultPrevented || e.repeat || e.isComposing) return;
     if (!$('askPop').classList.contains('hidden')) { closeAskPop(); return; }
